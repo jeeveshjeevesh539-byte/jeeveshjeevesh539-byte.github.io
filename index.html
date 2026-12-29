@@ -72,41 +72,146 @@ footer{background:#0d2238;color:#d5e3f1;padding:45px 0 25px}.footgrid{display:gr
 </div></div></section>
 </main>
 <footer><div class="wrap"><div class="footgrid"><div><a class="brand" style="color:#fff" href="#home">Post<span>Mitra</span></a><p>Better social posts. Less guesswork. Free, simple ideas for small businesses.</p></div><div><h4>Explore</h4><a href="#tools">Free tools</a><a href="#studio">Caption studio</a><a href="#calendar">Post planner</a></div><div><h4>Learn</h4><a href="#guides">Marketing guides</a><a href="#about">About & privacy</a><a href="mailto:hello@postmitra.example">Contact (replace this email)</a></div></div><div class="copyright">© <span id="year"></span> PostMitra. Built as a free starter website. Content suggestions should be checked and personalised.</div></div></footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-const sets={
-'Bakery / Café':{en:['Freshly made, just for you! ☕ Stop by and enjoy something delicious today.','A little treat can make an ordinary day special. Come say hello!','Good food, warm moments and a friendly welcome. We look forward to seeing you.'],ta:['இன்றைய நாளை சுவையாக தொடங்குங்கள்! ☕ இன்று எங்களை சந்தியுங்கள்.','உங்களுக்கு பிடித்த சுவையான தருணங்கள் இங்கே காத்திருக்கின்றன!','அன்புடன் தயாரித்த சுவைகள்… உங்கள் வருகைக்காக காத்திருக்கிறோம்!']},
-'Clothing shop':{en:['A fresh look for a fresh day! Explore pieces you will love.','Find a style that feels like you. Visit us and browse the latest collection.','New favourites are waiting for you. Send us a message to know more.'],ta:['உங்கள் ஸ்டைலுக்கு ஒரு புதிய அழகு! புதிய கலெக்ஷனை பாருங்கள்.','உங்களுக்கு பிடித்த உடைகளை தேர்வு செய்ய எங்களை அணுகுங்கள்.','புதிய கலெக்ஷன் வந்துவிட்டது! மேலும் விவரங்களுக்கு மெசேஜ் செய்யுங்கள்.']},
-'Stationery shop':{en:['Make every study day a little brighter with useful stationery essentials.','From everyday notes to creative projects, find your supplies here.','Ready for a fresh start? Explore stationery for school, work and creativity.'],ta:['படிப்பை இன்னும் அழகாக்க தேவையான ஸ்டேஷனரி பொருட்கள் இங்கே!','பள்ளி, வேலை, படைப்புகள் என அனைத்திற்கும் தேவையான பொருட்களை பாருங்கள்.','புதிய தொடக்கத்திற்கு தேவையான ஸ்டேஷனரி பொருட்கள் கிடைக்கும்!']},
-'Salon':{en:['A little time for yourself can make the day feel brighter. Book a visit with us.','Friendly service and a fresh experience. Message us to learn about our services.','Your next self-care moment starts here. We would love to welcome you.'],ta:['உங்களுக்கான சிறிய நேரம்… புத்துணர்ச்சியான அனுபவம்!','அன்பான சேவையுடன் உங்களை வரவேற்கிறோம். விவரங்களுக்கு மெசேஜ் செய்யுங்கள்.','உங்களுக்கான சுய பராமரிப்பு நேரத்தை திட்டமிடுங்கள்!']},
-'Tuition centre':{en:['Small steps, steady learning. Let us make learning clearer together.','Have a question about classes? Message us for details about subjects and timings.','A supportive place to practise, learn and build confidence.'],ta:['சிறிய முயற்சிகள், நல்ல முன்னேற்றம். கற்றலை ஒன்றாக எளிதாக்குவோம்.','வகுப்புகள் பற்றிய விவரங்களுக்கு எங்களுக்கு மெசேஜ் செய்யுங்கள்.','பயிற்சி, கற்றல், நம்பிக்கை — ஒவ்வொரு நாளும் ஒரு புதிய படி.']},
-'Home food business':{en:['Homemade goodness, prepared with care. Message us to ask about today’s menu.','Good food brings people together. Check our menu and plan your order.','Made with care and served with warmth. Thank you for supporting a small business.'],ta:['அன்புடன் வீட்டிலேயே தயாரித்த உணவு. இன்றைய மெனுவிற்கு மெசேஜ் செய்யுங்கள்.','சுவையான உணவு அனைவரையும் ஒன்றிணைக்கும். எங்கள் மெனுவை பாருங்கள்.','அக்கறையுடன் தயாரித்த உணவு. சிறு தொழிலுக்கு ஆதரவு அளிப்பதற்கு நன்றி.']},
-'Other small business':{en:['Good things are happening here! Explore what we offer and message us with questions.','Local service, friendly support. We are happy to help you find what you need.','Thanks for supporting a small business. Your support means a lot.'],ta:['எங்களிடம் என்னென்ன சேவைகள் உள்ளன என்று தெரிந்துகொள்ள மெசேஜ் செய்யுங்கள்.','அன்பான சேவையுடன் உங்களுக்கு உதவ தயாராக இருக்கிறோம்.','சிறு தொழிலுக்கு ஆதரவு அளிப்பதற்கு மனமார்ந்த நன்றி.']}
-};
-function makeCard(text,i){return `<div class="result"><div class="result-top"><b>Option ${i+1}</b><button class="smallbtn" onclick="copyText(this)">Copy text</button></div><p>${escapeHtml(text)}</p></div>`}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function generate(){
- const type=document.getElementById('tool').value,biz=document.getElementById('business').value,lang=document.getElementById('language').value,tone=document.getElementById('tone').value,topic=document.getElementById('topic').value.trim(),place=document.getElementById('place').value.trim();
- const tamil=lang==='Tamil',mix=lang==='Tamil + English';let arr=[];
- if(type==='caption'){
-  arr=(tamil?(sets[biz].ta||sets[biz].en):sets[biz].en).slice();
-  if(mix)arr=arr.map((x,i)=>x+' | '+sets[biz].en[i]);
-  if(tone==='Professional')arr=arr.map(x=>x.replace(/!/g,'.').replace(/✨|☕/g,''));
-  if(tone==='Exciting')arr=arr.map(x=>'✨ '+x);
-  if(topic)arr=arr.map(x=>x+' '+(tamil?'விவரம்: ':'Today’s highlight: ')+topic+'.');
-  if(place)arr=arr.map(x=>x+' '+(tamil?'இடம்: ':'Find us in ')+place+'.');
- }else if(type==='hashtags'){
-  const base={'Bakery / Café':['#CafeLife','#FreshlyBaked','#CoffeeTime','#LocalCafe'],'Clothing shop':['#NewCollection','#StyleInspiration','#LocalFashion','#ShopSmall'],'Stationery shop':['#StationeryLove','#StudyEssentials','#CreativeCorner','#BackToSchool'],'Salon':['#SelfCare','#SalonStyle','#BeautyServices','#LocalSalon'],'Tuition centre':['#LearningTogether','#StudyTips','#EducationMatters','#StudentSupport'],'Home food business':['#HomemadeFood','#HomeCooking','#FoodLovers','#SupportLocal'],'Other small business':['#SmallBusiness','#ShopLocal','#LocalBusiness','#CustomerCare']}[biz];
-  arr=[base.concat(['#PostMitra']).join(' '),base.slice(0,3).concat(['#ExploreLocal','#SmallBusinessIndia']).join(' ')];
-  if(topic)arr=arr.map(x=>x+' #'+topic.replace(/[^a-z0-9]/gi,''));
- }else if(type==='ideas'){
-  arr=['Show how your product or service is made.','Answer one question customers often ask.','Introduce the people behind the business.','Share a useful tip related to what you sell.','Explain how customers can place an order or visit.'];
-  if(topic)arr=arr.map(x=>x+' Topic: '+topic+'.');
- }else{
-  const name=topic||'your business';arr=[`Welcome to ${name}! We share helpful products and friendly service for our community. Message us to learn more.`,`Your local place for ${name}. Follow along for updates, useful tips and new arrivals.`,`Serving our community with care. Find us${place?' in '+place:''} and get in touch with your questions.`];
- }
- document.getElementById('results').innerHTML=arr.map(makeCard).join('');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function makeCard(text, i) {
+  return `<div class="result">
+    <div class="result-top">
+      <b>Option ${i + 1}</b>
+      <button class="smallbtn" onclick="copyText(this)">Copy text</button>
+    </div>
+    <p>${escapeHtml(text)}</p>
+  </div>`;
 }
-function copyText(btn){const text=btn.parentElement.nextElementSibling.innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy text',1400)}).catch(()=>{btn.textContent='Select and copy';});}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#39;'
+  }[c]));
+}
+
+function generate() {
+  const type = document.getElementById('tool').value;
+  const category = document.getElementById('business').value;
+  const lang = document.getElementById('language').value;
+  const tone = document.getElementById('tone').value;
+  const topic = document.getElementById('topic').value.trim();
+  const place = document.getElementById('place').value.trim();
+
+  const tamil = lang === 'Tamil';
+  const mix = lang === 'Tamil + English';
+  let arr = [];
+
+  if (type === 'caption') {
+    if (tamil) {
+      arr = [
+        'உங்கள் நாளை அழகாக்கும் ஒரு புதிய பதிவு! ✨',
+        'உங்கள் எண்ணங்களை உலகத்துடன் பகிர்ந்து கொள்ளுங்கள்!',
+        'ஒவ்வொரு நாளும் ஒரு புதிய வாய்ப்பு. தொடர்ந்து முயற்சி செய்யுங்கள்!'
+      ];
+    } else {
+      arr = [
+        '✨ Sharing something special with everyone today!',
+        'Every moment has a story. Here is a little part of mine!',
+        'New ideas, fresh inspiration and positive vibes!'
+      ];
+    }
+
+    if (mix) {
+      arr = arr.map((x, i) => x + ' | ' + [
+        'Sharing something special today!',
+        'Every moment has a story!',
+        'New ideas and fresh inspiration!'
+      ][i]);
+    }
+
+    if (tone === 'Professional') {
+      arr = arr.map(x => x.replace(/!/g, '.').replace(/✨/g, ''));
+    }
+
+    if (tone === 'Exciting') {
+      arr = arr.map(x => '🎉 ' + x);
+    }
+
+    if (topic) {
+      arr = arr.map(x => x + ' ' + (tamil ? 'தலைப்பு: ' : 'Topic: ') + topic);
+    }
+
+    if (place) {
+      arr = arr.map(x => x + ' ' + (tamil ? 'இடம்: ' : 'Location: ') + place);
+    }
+
+  } else if (type === 'hashtags') {
+    const words = (category + ' ' + topic)
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, '')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    const tags = [...new Set(words)].slice(0, 5)
+      .map(w => '#' + w);
+
+    arr = [
+      tags.concat(['#PostMitra', '#CreativeIdeas', '#SocialMedia']).join(' '),
+      tags.concat(['#Explore', '#NewIdeas', '#ShareYourStory']).join(' ')
+    ];
+
+  } else if (type === 'ideas') {
+    if (tamil) {
+      arr = [
+        'உங்களைப் பற்றி ஒரு சிறிய அறிமுகப் பதிவு செய்யுங்கள்.',
+        'உங்களுக்கு பிடித்த விஷயத்தைப் பகிருங்கள்.',
+        'ஒரு பயனுள்ள தகவலை மற்றவர்களுடன் பகிருங்கள்.',
+        'உங்கள் அனுபவத்தைப் பற்றி எழுதுங்கள்.',
+        'ஒரு கேள்வி கேட்டு பார்வையாளர்களுடன் உரையாடுங்கள்.'
+      ];
+    } else {
+      arr = [
+        'Introduce yourself and tell your story.',
+        'Share something interesting you learned recently.',
+        'Post a useful tip related to your topic.',
+        'Share a behind-the-scenes moment.',
+        'Ask your audience an interesting question.'
+      ];
+    }
+
+    if (topic) {
+      arr = arr.map(x => x + ' Topic: ' + topic + '.');
+    }
+
+  } else if (type === 'bio') {
+    if (tamil) {
+      arr = [
+        `${topic || category} | புதிய எண்ணங்கள் மற்றும் அனுபவங்கள் ✨`,
+        `${category} தொடர்பான பதிவுகள் மற்றும் தகவல்கள்.`,
+        `வரவேற்கிறோம்! ${topic || category} பற்றிய எங்கள் பயணத்தில் இணைந்திடுங்கள்.`
+      ];
+    } else {
+      arr = [
+        `${topic || category} | Sharing ideas, inspiration and experiences.`,
+        `Welcome! Explore my posts about ${topic || category}.`,
+        `${category} enthusiast | Creating, learning and sharing every day.`
+      ];
+    }
+  }
+
+  document.getElementById('results').innerHTML =
+    arr.map(makeCard).join('');
+}
+
+function copyText(btn) {
+  const text = btn.parentElement.nextElementSibling.innerText;
+
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy text', 1400);
+  }).catch(() => {
+    btn.textContent = 'Select and copy';
+  });
+}
 </script>
+ 
 </body></html>
