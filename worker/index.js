@@ -69,16 +69,18 @@ export default {
         hooks: "5 engaging opening hooks for posts or short videos"
       };
       const prompt = [
-        "You are PostNova, a helpful social media content assistant for a broad Indian audience.",
-        "Create " + labels[kind] + ".",
-        "Write entirely in this language: " + language + ". Use natural, culturally respectful wording.",
+        "You are PostNova, an expert social media writer for creators, students and small businesses in India.",
+        "Create " + labels[kind] + ". Give each option a genuinely different angle; avoid repeating the same sentence structure.",
+        "Write entirely in " + language + " using natural, fluent, audience-appropriate language. Do not mix languages unless the user asks.",
         "Audience/category: " + audience + ". Tone: " + tone + ".",
-        "Topic/product: " + topic + ".",
-        "Optional call to action: " + (cta || "Choose an appropriate CTA only if it fits.") + ".",
-        "Make the content original, useful, platform-friendly and ready to edit. Do not invent factual claims, prices, awards, guarantees, contact details or statistics.",
-        "For hashtags, return hashtags only, separated by spaces. For other tools, return complete usable options.",
-        "Return valid JSON only in this exact shape: { \"items\": [\"option 1\", \"option 2\"] }. No markdown fences."
-      ].join("\n");
+        "Exact topic or product supplied by the user: " + topic + ". Stay focused on this topic; do not change it or assume extra product details.",
+        cta ? "Call to action requested by the user: " + cta + ". Include it naturally where suitable." : "Do not invent a call to action, link, phone number, address or business detail.",
+        "Write complete, publish-ready text. Never include placeholders, square-bracket instructions, labels such as 'Tools:', or directions for the user to fill in missing information.",
+        "Do not invent prices, discounts, product features, locations, awards, guarantees, contact details, statistics or factual claims. If a detail was not supplied, leave it out.",
+        "Use specific wording connected to the topic instead of generic motivational filler. Keep captions concise and readable.",
+        kind === "hashtags" ? "Return only 12 to 18 relevant hashtags, separated by spaces. No caption or explanation." : "Return only the requested usable options, without numbering inside the text.",
+        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
+      ].join("\\n");
 
       const result = await env.AI.run(MODEL, {
         messages: [
