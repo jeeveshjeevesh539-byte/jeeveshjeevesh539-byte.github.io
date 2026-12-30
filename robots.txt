@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeeveshjeevesh539-byte.github.io/postmitra/sitemap.xml
