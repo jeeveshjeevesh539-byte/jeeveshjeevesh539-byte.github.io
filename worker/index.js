@@ -86,9 +86,20 @@ export default {
           { role: "user", content: prompt }
         ],
         temperature: 0.8,
-        max_completion_tokens: 900
+        max_completion_tokens: 900,
+        chat_template_kwargs: { enable_thinking: false }
       });
-      const generated = result?.choices?.[0]?.message?.content || result?.response || "";
+      const payload = result?.result ?? result;
+      const messageContent = payload?.choices?.[0]?.message?.content;
+      const generated = typeof messageContent === "string"
+        ? messageContent
+        : Array.isArray(messageContent)
+          ? messageContent.map(part => typeof part === "string" ? part : part?.text || "").join("")
+          : typeof payload?.response === "string"
+            ? payload.response
+            : typeof payload?.output_text === "string"
+              ? payload.output_text
+              : "";
       if (!generated) return json({ error: "The AI returned an empty response. Please try again." }, 502);
       let parsed;
       try {
