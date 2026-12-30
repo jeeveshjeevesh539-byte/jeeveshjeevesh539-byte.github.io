@@ -80,7 +80,7 @@ export default {
         "Use specific wording connected to the topic instead of generic motivational filler. Keep captions concise and readable.",
         kind === "hashtags" ? "Return only 12 to 18 relevant hashtags, separated by spaces. No caption or explanation." : "Return only the requested usable options, without numbering inside the text.",
         "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
-      ].join("\\n");
+      ].join("\n");
 
       const result = await env.AI.run(MODEL, {
         messages: [
@@ -92,16 +92,18 @@ export default {
         chat_template_kwargs: { enable_thinking: false }
       });
       const payload = result?.result ?? result;
-      const messageContent = payload?.choices?.[0]?.message?.content;
+      const messageContent = payload?.choices?.[0]?.message?.content
+        ?? payload?.response
+        ?? payload?.output_text
+        ?? payload?.output?.text
+        ?? payload?.generated_text;
       const generated = typeof messageContent === "string"
         ? messageContent
         : Array.isArray(messageContent)
-          ? messageContent.map(part => typeof part === "string" ? part : part?.text || "").join("")
-          : typeof payload?.response === "string"
-            ? payload.response
-            : typeof payload?.output_text === "string"
-              ? payload.output_text
-              : "";
+          ? messageContent.map(part => typeof part === "string" ? part : part?.text || "").join("\n")
+          : messageContent && typeof messageContent === "object" && typeof messageContent.text === "string"
+            ? messageContent.text
+            : "";
       if (!generated) return json({ error: "The AI returned an empty response. Please try again." }, 502);
       let parsed;
       try {
