@@ -30,6 +30,25 @@ body[data-theme="dark"] .empty{background:#1b2440;color:var(--nova-muted);border
 body[data-theme="dark"] .navlinks{color:#c2cbea}
 :focus-visible{outline:3px solid #a99cff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Dark-mode contrast and readability improvements */
+body[data-theme="dark"] .brand{color:var(--nova-ink,var(--ink,#edf0ff))!important}
+body[data-theme="dark"] .hero-card{color:var(--nova-ink,#edf0ff)}
+body[data-theme="dark"] .hero-card .mini,
+body[data-theme="dark"] .hero-card .sample p,
+body[data-theme="dark"] .hero-card [style*="color:#62748a"],
+body[data-theme="dark"] .hero-card [style*="color: #62748a"]{color:var(--nova-muted,#a3aecb)!important}
+body[data-theme="dark"] .status{background:#173b34!important;color:#a7f3d0!important}
+body[data-theme="dark"] .note{background:#29233f!important;border-color:#514477!important;color:#e8e2ff!important}
+body[data-theme="dark"] .card h3,
+body[data-theme="dark"] .panel h2,
+body[data-theme="dark"] .task h3,
+body[data-theme="dark"] .result strong,
+body[data-theme="dark"] .saved-item{color:var(--nova-ink,#edf0ff)}
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder{color:#9aa8c5;opacity:1}
+body[data-theme="dark"] .empty{color:var(--nova-muted,#a3aecb)}
+
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><nav class="navlinks"><a href="index.html">Home</a><a href="studio.html">Content Studio</a><a href="planner.html">Planner</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Welcome to your PostNova dashboard.</h1><p>One place to start creating, organise your ideas and plan what to share next.</p></div></section>
 <main class="wrap main"><div class="welcome"><div><h2>Your workspace</h2><p class="muted">Choose a tool to get moving. Your saved drafts stay in this browser.</p></div><span class="status">Starter workspace</span></div>
