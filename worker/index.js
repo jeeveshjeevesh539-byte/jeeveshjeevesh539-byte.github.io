@@ -19,6 +19,13 @@ function json(data, status = 200, origin = ALLOWED_ORIGIN) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    // Allow direct browser visits to verify that the Worker is deployed.
+    if (request.method === "GET") {
+      return new Response(JSON.stringify({ service: "PostNova AI", status: "online", message: "Worker is running. Use the PostNova Studio to generate content." }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      });
+    }
     if (origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed." }, 403, ALLOWED_ORIGIN);
     if (request.method === "OPTIONS") {
       return new Response(null, {
