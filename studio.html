@@ -45,7 +45,7 @@ const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 
 // Set this after deploying worker/index.js. Keep the Gemini key on the server only.
-const AI_ENDPOINT = "https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
+const AI_ENDPOINT = "https://postnova-ai.jeeveshjeevesh539.workers.dev";
 let latest=[];
 let busy=false;
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
