@@ -2,7 +2,35 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102a43"><meta name="description" content="Your PostNova workspace: create content, plan posts and organise creative projects."><title>Dashboard — PostNova</title>
 <style>
 :root{--navy:#102a43;--blue:#315eea;--ink:#172b4d;--muted:#687b90;--line:#e2e9f1;--paper:#f5f8fc}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:850;letter-spacing:-1px;color:var(--navy)}.brand span{color:var(--blue)}.navlinks{display:flex;gap:22px;font-size:14px;font-weight:700;color:#53667c}.hero{background:linear-gradient(115deg,#102a43,#1b5680);color:white;padding:42px 0}.hero h1{font-size:clamp(30px,4vw,43px);line-height:1.12;margin:8px 0}.hero p{color:#d5e5f3;margin:0;max-width:650px}.eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:800;color:#b9e6ff}.main{padding:30px 0 65px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.welcome h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 6px 22px #17355208}.card:hover{border-color:#b9cafa;box-shadow:0 12px 28px #17355212}.icon{height:43px;width:43px;display:grid;place-items:center;background:#edf3ff;border-radius:13px;font-size:21px}.card h3{margin:13px 0 4px;font-size:17px}.card p{color:var(--muted);font-size:13px;margin:0 0 15px}.go{color:var(--blue);font-size:13px;font-weight:800}.wide{grid-column:span 2}.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#eaf6ef;color:#19734a;font-size:11px;font-weight:800}.feature{display:flex;align-items:center;justify-content:space-between;gap:16px}.feature h3{margin:8px 0 4px}.feature p{max-width:510px}.btn{display:inline-block;background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:800}.note{background:#fff9e9;border:1px solid #f0dfae;color:#735a1d;border-radius:13px;padding:14px 16px;margin-top:18px;font-size:12px}footer{padding:23px 0;background:#0d2238;color:#b9cadb;font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}.navlinks{gap:12px}}@media(max-width:520px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.welcome,.feature{align-items:flex-start;flex-direction:column}.navlinks a:not(:last-child){display:none}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Post<span>Nova</span></a><nav class="navlinks"><a href="index.html">Home</a><a href="studio.html">Content Studio</a><a href="planner.html">Planner</a></nav></div></header>
+
+/* PostNova futuristic theme shared with the homepage and studio */
+:root{color-scheme:light;--nova-bg:#f5f7ff;--nova-surface:#fff;--nova-ink:#17213d;--nova-muted:#66718d;--nova-line:#e3e8f5;--nova-accent:#6658f5}
+body{background:radial-gradient(ellipse at 12% 0%,#e9e7ff 0,transparent 34%),var(--nova-bg);color:var(--nova-ink);transition:background .25s,color .25s}
+header{background:color-mix(in srgb,var(--nova-surface) 88%,transparent);backdrop-filter:blur(18px);border-color:var(--nova-line)}
+.brand span{color:var(--nova-accent)}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--nova-line);background:var(--nova-surface);color:var(--nova-ink);border-radius:999px;padding:9px 13px;font:700 12px/1 system-ui;cursor:pointer;white-space:nowrap}
+.hero{background:radial-gradient(ellipse at 78% 18%,#6d5df8 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#0d9fba 0,transparent 32%),linear-gradient(125deg,#10152f,#191d49 54%,#25205e);position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#ffffff16 1px,transparent 1px),linear-gradient(90deg,#ffffff16 1px,transparent 1px);background-size:42px 42px}
+.card,.panel,.task{background:var(--nova-surface);color:var(--nova-ink);border-color:var(--nova-line);border-radius:19px;box-shadow:0 12px 36px #24205c0b}
+.card:hover{border-color:#aaa2ff;box-shadow:0 18px 48px #6255f51c}
+.muted,.card p,.task p{color:var(--nova-muted)}
+.go,.nav a:last-child{color:var(--nova-accent)}
+.btn,.primary{background:linear-gradient(110deg,#5b55ed,#8a55e8);color:#fff}
+input,select,textarea{background:var(--nova-surface);color:var(--nova-ink);border-color:var(--nova-line)}
+.chip,.icon{background:#eeedff;color:#5548c9}
+.note{background:#f4f1ff;border-color:#d9d2ff;color:#4d438e}
+body[data-theme="dark"]{color-scheme:dark;--nova-bg:#0b1020;--nova-surface:#141b30;--nova-ink:#edf0ff;--nova-muted:#a3aecb;--nova-line:#2b3552;--nova-accent:#a99cff;background:radial-gradient(ellipse at 12% 0%,#282052 0,transparent 36%),var(--nova-bg)}
+body[data-theme="dark"] header{background:#10172bef}
+body[data-theme="dark"] .hero{background:radial-gradient(ellipse at 78% 18%,#5944c9 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#075c70 0,transparent 32%),linear-gradient(125deg,#080d1d,#111735 54%,#1d1747)}
+body[data-theme="dark"] .top{background:#090e1d}
+body[data-theme="dark"] .icon,body[data-theme="dark"] .chip{background:#28234c;color:#c4baff}
+body[data-theme="dark"] .note{background:#29233f;border-color:#514477;color:#e0d9ff}
+body[data-theme="dark"] .secondary{background:#202a46;color:#edf0ff;border-color:#394567}
+body[data-theme="dark"] .empty{background:#1b2440;color:var(--nova-muted);border-color:var(--nova-line)}
+body[data-theme="dark"] .navlinks{color:#c2cbea}
+:focus-visible{outline:3px solid #a99cff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><nav class="navlinks"><a href="index.html">Home</a><a href="studio.html">Content Studio</a><a href="planner.html">Planner</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Welcome to your PostNova dashboard.</h1><p>One place to start creating, organise your ideas and plan what to share next.</p></div></section>
 <main class="wrap main"><div class="welcome"><div><h2>Your workspace</h2><p class="muted">Choose a tool to get moving. Your saved drafts stay in this browser.</p></div><span class="status">Starter workspace</span></div>
 <div class="grid">
@@ -13,4 +41,4 @@
 <article class="card"><div class="icon">🔐</div><h3>Accounts & sync</h3><p>Cloud accounts and cross-device syncing are planned. This version stores drafts locally.</p><span class="go">Coming in a future phase</span></article>
 </div>
 <div class="note"><strong>Current product status:</strong> The Studio and Planner use browser-based features and local storage. They do not yet include a live AI service, cloud accounts, social network publishing or paid subscriptions. We will add those with secure backend services.</div>
-</main><footer><div class="wrap">© <span id="year"></span> PostNova · Create thoughtfully. Share responsibly.</div></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script></body></html>
+</main><footer><div class="wrap">© <span id="year"></span> PostNova · Create thoughtfully. Share responsibly.</div></footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script><script>(()=>{const key='postnova-theme',body=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{}const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';btn.setAttribute('aria-pressed',String(theme==='dark'))};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()})})();</script></body></html>
