@@ -58,11 +58,47 @@ section{scroll-margin-top:82px}
 @media(max-width:540px){.hero h1{font-size:clamp(37px,11vw,52px);line-height:1.08}.hero p{font-size:15px}.actions .btn{width:100%}.tool-card,.panel,.guide{padding:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* PostNova futuristic system v1: responsive glass surfaces + accessible themes */
+:root{color-scheme:light;--nova-bg:#f5f7ff;--nova-surface:#fff;--nova-ink:#17213d;--nova-muted:#66718d;--nova-line:#e3e8f5;--nova-accent:#6658f5;--nova-glow:#9a8cff}
+body{background:radial-gradient(ellipse at 12% 0%,#e9e7ff 0,transparent 34%),var(--nova-bg);color:var(--nova-ink);transition:background .25s,color .25s}
+header{background:color-mix(in srgb,var(--nova-surface) 86%,transparent);backdrop-filter:blur(18px);border-color:var(--nova-line)}
+.brand span{color:var(--nova-accent)}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--nova-line);background:var(--nova-surface);color:var(--nova-ink);border-radius:999px;padding:9px 13px;font:700 12px/1 system-ui;cursor:pointer;box-shadow:0 5px 18px #4338ca12}
+.hero{background:radial-gradient(ellipse at 78% 18%,#6d5df8 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#0d9fba 0,transparent 32%),linear-gradient(125deg,#10152f,#191d49 54%,#25205e);position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#ffffff16 1px,transparent 1px),linear-gradient(90deg,#ffffff16 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}
+.hero-card,.panel,.tool-card,.guide,.faq details,.day{background:var(--nova-surface);color:var(--nova-ink);border:1px solid var(--nova-line);box-shadow:0 12px 36px #24205c0b}
+.hero-card{border-radius:24px;box-shadow:0 24px 80px #090d2d66,0 0 0 1px #ffffff25}
+.tool-card,.guide,.panel{border-radius:20px}
+.tool-card:hover,.guide:hover{border-color:#aaa2ff;box-shadow:0 18px 48px #6255f51c}
+.workspace{background:color-mix(in srgb,var(--nova-bg) 78%,#dcd9ff)}
+input,select,textarea{background:var(--nova-surface);color:var(--nova-ink);border-color:var(--nova-line)}
+.result,.sample{background:color-mix(in srgb,var(--nova-surface) 88%,#aaa2ff);border-color:var(--nova-line);color:var(--nova-ink)}
+.muted,.tool-card p,.guide p,.guide li,.section-head p{color:var(--nova-muted)}
+.kicker,.tool-card a{color:var(--nova-accent)}
+.primary,.generate{background:linear-gradient(110deg,#5b55ed,#8a55e8);color:#fff;box-shadow:0 9px 26px #6658f53b}
+footer{background:#0c1028}
+@media(max-width:800px){.theme-toggle{margin-left:auto;margin-right:8px}}
+body[data-theme="dark"]{color-scheme:dark;--nova-bg:#0b1020;--nova-surface:#141b30;--nova-ink:#edf0ff;--nova-muted:#a3aecb;--nova-line:#2b3552;--nova-accent:#a99cff;--nova-glow:#8e7bff;background:radial-gradient(ellipse at 12% 0%,#282052 0,transparent 36%),var(--nova-bg)}
+body[data-theme="dark"] header{background:#10172beF}
+body[data-theme="dark"] .workspace{background:#10172a}
+body[data-theme="dark"] .hero{background:radial-gradient(ellipse at 78% 18%,#5944c9 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#075c70 0,transparent 32%),linear-gradient(125deg,#080d1d,#111735 54%,#1d1747)}
+body[data-theme="dark"] .top{background:#090e1d}
+body[data-theme="dark"] .sample,body[data-theme="dark"] .result,body[data-theme="dark"] .empty{background:#1b2440;color:var(--nova-ink);border-color:var(--nova-line)}
+body[data-theme="dark"] .pill{background:#193e43;color:#8ce5d4}
+body[data-theme="dark"] .smallbtn,body[data-theme="dark"] .secondary{background:#202a46;color:#edf0ff;border-color:#394567}
+body[data-theme="dark"] nav a{color:#c2cbea}
+body[data-theme="dark"] .menu{background:#202a46;color:#fff}
+body[data-theme="dark"] .ad-note{background:#151e34;border-color:#394567;color:#a3aecb}
+body[data-theme="dark"] .day p{color:#a3aecb}
+:focus-visible{outline:3px solid #a99cff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>Made for India's creators, students and small businesses 🇮🇳</span><span>Made to help your next post feel easier ✦</span></div></div>
-<header><div class="wrap nav" id="nav"><a class="brand" href="#home">Post<span>Nova</span></a><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu ☰</button><nav><a href="dashboard.html">Dashboard</a><a href="#tools">Free tools</a><a href="dashboard.html">Dashboard</a><a href="studio.html">Content studio</a><a href="planner.html">Post planner</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
+<header><div class="wrap nav" id="nav"><a class="brand" href="#home">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu ☰</button><nav><a href="dashboard.html">Dashboard</a><a href="#tools">Free tools</a><a href="dashboard.html">Dashboard</a><a href="studio.html">Content studio</a><a href="planner.html">Post planner</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
 <main id="home">
 <section class="hero"><div class="wrap hero-grid"><div>
  <span class="eyebrow">✦ MADE FOR INDIA'S CREATORS 🇮🇳</span>
@@ -253,4 +289,7 @@ function copyText(btn) {
 }
 </script>
  
+<script>
+(()=>{const key='postnova-theme';const body=document.body;const btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{};const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';btn.setAttribute('aria-pressed',String(theme==='dark'));};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()});})();
+</script>
 </body></html>
