@@ -33,53 +33,50 @@ footer{background:#0d2238;color:#c6d7e7;padding:22px 0;font-size:12px}
 <label for="tone">Tone</label><select id="tone"><option>Friendly</option><option>Professional</option><option>Energetic</option><option>Informative</option></select>
 <label for="topic">Topic or product</label><input id="topic" maxlength="100" placeholder="Example: handmade gifts, exam tips, new menu">
 <label for="cta">What should people do? (optional)</label><input id="cta" maxlength="90" placeholder="Example: Visit our shop, share your thoughts">
-<button class="primary" id="generate">Generate content ✨</button><p class="hint">Suggestions are editable starter templates, not live AI-generated translations. Check wording and facts before publishing.</p>
+<button class="primary" id="generate">Generate content ✨</button><p class="hint">Generates fresh content using Gemini AI. Review the result before publishing.</p>
 </section>
 <section class="panel"><div class="result-head"><div><h2>Your workspace</h2><p class="muted" style="margin:3px 0 0">Copy, save or export your favourite ideas.</p></div><button class="secondary" id="clear">Clear results</button></div>
-<div id="results" aria-live="polite"><div class="empty">✨ Your content will appear here.<br>Fill in the details and generate your first ideas.</div></div>
+<p id="status" class="status" role="status" aria-live="polite"></p><div id="results" aria-live="polite"><div class="empty">✨ Your content will appear here.<br>Fill in the details and generate your first ideas.</div></div>
 <div class="saved"><div class="result-head"><h2>Saved on this device</h2><button class="secondary" id="export">Export saved</button></div><div id="savedList"><p class="hint">Saved drafts will appear here. They stay in this browser on this device.</p></div></div>
 </section></div></main>
 <footer><div class="wrap">© <span id="year"></span> PostNova · Create thoughtfully. Share responsibly.</div></footer>
 <script>
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
-const library={
-English:{caption:['A little update worth sharing: {topic}. What do you think? ✨','Good ideas grow when we share them. Today, we are talking about {topic}.','Here is something we have been working on: {topic}. Thanks for being part of the journey!'],ideas:['Show how {topic} is made or prepared.','Share three useful tips related to {topic}.','Answer one common question about {topic}.','Introduce the people or story behind {topic}.'],bio:['Sharing ideas and updates about {topic}. Follow along for useful tips and new inspiration.','Welcome! Discover more about {topic}, what we do and why it matters.'],hooks:['A simple thing that can make a difference: {topic}.','Have you ever wondered about {topic}?','Here is what we learned while working on {topic}.']},
-'தமிழ்':{caption:['இன்று பகிர விரும்பும் ஒரு சிறிய புதுப்பிப்பு: {topic}. உங்கள் கருத்து என்ன? ✨','நல்ல எண்ணங்களைப் பகிர்வோம். இன்று நமது பதிவு: {topic}.','{topic} பற்றிய எங்கள் புதிய பதிவு. எங்களுடன் இணைந்திருப்பதற்கு நன்றி!'],ideas:['{topic} எப்படி உருவாகிறது என்பதைப் பகிருங்கள்.','{topic} தொடர்பான மூன்று பயனுள்ள குறிப்புகளைப் பகிருங்கள்.','{topic} பற்றி அடிக்கடி கேட்கப்படும் ஒரு கேள்விக்குப் பதிலளியுங்கள்.'],bio:['{topic} தொடர்பான தகவல்கள், எண்ணங்கள் மற்றும் புதுப்பிப்புகள். எங்களுடன் இணைந்திருங்கள்.','வரவேற்கிறோம்! {topic} பற்றி மேலும் அறிய எங்களைப் பின்தொடருங்கள்.'],hooks:['{topic} பற்றி நீங்கள் அறிந்திருக்க வேண்டிய ஒரு விஷயம்.','{topic} பற்றி எப்போதாவது யோசித்திருக்கிறீர்களா?']},
-'हिन्दी':{caption:['आज आपके साथ एक खास अपडेट साझा कर रहे हैं: {topic}. आपकी राय क्या है? ✨','अच्छे विचार साझा करने से आगे बढ़ते हैं। आज का विषय है {topic}.','{topic} के बारे में हमारी नई जानकारी। साथ बने रहने के लिए धन्यवाद!'],ideas:['{topic} कैसे तैयार होता है, यह दिखाएँ।','{topic} से जुड़े तीन उपयोगी सुझाव साझा करें।','{topic} पर अक्सर पूछे जाने वाले सवाल का जवाब दें।'],bio:['{topic} से जुड़ी जानकारी, नए विचार और उपयोगी सुझाव। जुड़े रहें।','स्वागत है! {topic} के बारे में और जानने के लिए हमें फॉलो करें।'],hooks:['{topic} के बारे में एक जरूरी बात।','क्या आपने कभी {topic} के बारे में सोचा है?']},
-'తెలుగు':{caption:['ఈ రోజు మీతో పంచుకోవాలనుకునే విషయం: {topic}. మీ అభిప్రాయం ఏమిటి? ✨','మంచి ఆలోచనలను పంచుకుందాం. ఈ రోజు విషయం: {topic}.','{topic} గురించి మా తాజా సమాచారం. మాతో ఉన్నందుకు ధన్యవాదాలు!'],ideas:['{topic} ఎలా తయారవుతుందో చూపించండి.','{topic} గురించి మూడు ఉపయోగకరమైన సూచనలు పంచుకోండి.','{topic} గురించి తరచుగా అడిగే ప్రశ్నకు సమాధానం ఇవ్వండి.'],bio:['{topic} గురించి సమాచారం, ఆలోచనలు మరియు ఉపయోగకరమైన సూచనలు. మాతో ఉండండి.'],hooks:['{topic} గురించి మీరు తెలుసుకోవాల్సిన విషయం.']},
-'ಕನ್ನಡ':{caption:['ಇಂದು ನಿಮ್ಮೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಬೇಕಾದ ವಿಷಯ: {topic}. ನಿಮ್ಮ ಅಭಿಪ್ರಾಯವೇನು? ✨','ಒಳ್ಳೆಯ ಆಲೋಚನೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳೋಣ. ಇಂದಿನ ವಿಷಯ: {topic}.','{topic} ಕುರಿತು ನಮ್ಮ ಹೊಸ ಮಾಹಿತಿ. ನಮ್ಮೊಂದಿಗೆ ಇದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು!'],ideas:['{topic} ಹೇಗೆ ತಯಾರಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ತೋರಿಸಿ.','{topic} ಕುರಿತು ಮೂರು ಉಪಯುಕ್ತ ಸಲಹೆಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.','{topic} ಕುರಿತು ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.'],bio:['{topic} ಕುರಿತು ಮಾಹಿತಿ, ಆಲೋಚನೆಗಳು ಮತ್ತು ಉಪಯುಕ್ತ ಸಲಹೆಗಳು. ನಮ್ಮೊಂದಿಗೆ ಇರಿ.'],hooks:['{topic} ಕುರಿತು ನೀವು ತಿಳಿದುಕೊಳ್ಳಬೇಕಾದ ಒಂದು ವಿಷಯ.']},
-'മലയാളം':{caption:['ഇന്ന് നിങ്ങളുമായി പങ്കുവെക്കാനുള്ള ഒരു കാര്യം: {topic}. നിങ്ങളുടെ അഭിപ്രായം എന്താണ്? ✨','നല്ല ആശയങ്ങൾ പങ്കുവെക്കാം. ഇന്നത്തെ വിഷയം: {topic}.','{topic} സംബന്ധിച്ച പുതിയ വിവരം. ഒപ്പം നിന്നതിന് നന്ദി!'],ideas:['{topic} എങ്ങനെ തയ്യാറാക്കുന്നു എന്ന് കാണിക്കുക.','{topic} സംബന്ധിച്ച മൂന്ന് പ്രയോജനകരമായ നിർദേശങ്ങൾ പങ്കിടുക.','{topic} സംബന്ധിച്ച പതിവ് ചോദ്യത്തിന് മറുപടി നൽകുക.'],bio:['{topic} സംബന്ധിച്ച വിവരങ്ങളും ആശയങ്ങളും പ്രയോജനകരമായ നിർദേശങ്ങളും. ഒപ്പം ചേരൂ.'],hooks:['{topic} സംബന്ധിച്ച് നിങ്ങൾ അറിഞ്ഞിരിക്കേണ്ട ഒരു കാര്യം.']},
-'বাংলা':{caption:['আজ আপনাদের সঙ্গে একটি বিষয় ভাগ করে নিতে চাই: {topic}. আপনাদের মতামত কী? ✨','ভালো ভাবনা ভাগ করে নিন। আজকের বিষয়: {topic}.','{topic} নিয়ে আমাদের নতুন আপডেট। পাশে থাকার জন্য ধন্যবাদ!'],ideas:['{topic} কীভাবে তৈরি হয় তা দেখান।','{topic} নিয়ে তিনটি দরকারি পরামর্শ দিন।','{topic} সম্পর্কে একটি সাধারণ প্রশ্নের উত্তর দিন।'],bio:['{topic} নিয়ে তথ্য, নতুন ভাবনা ও দরকারি পরামর্শ। সঙ্গে থাকুন।'],hooks:['{topic} সম্পর্কে একটি গুরুত্বপূর্ণ বিষয়।']},
-'मराठी':{caption:['आज तुमच्यासोबत एक खास गोष्ट शेअर करत आहोत: {topic}. तुमचे मत काय? ✨','चांगल्या कल्पना शेअर करूया. आजचा विषय: {topic}.','{topic} बद्दलची आमची नवीन माहिती. सोबत राहिल्याबद्दल धन्यवाद!'],ideas:['{topic} कसे तयार होते ते दाखवा.','{topic} बद्दल तीन उपयुक्त टिप्स शेअर करा.','{topic} वरील एका सामान्य प्रश्नाचे उत्तर द्या.'],bio:['{topic} बद्दल माहिती, कल्पना आणि उपयुक्त टिप्स. आमच्यासोबत रहा.'],hooks:['{topic} बद्दल तुम्हाला माहीत असावी अशी एक गोष्ट.']},
-'ગુજરાતી':{caption:['આજે તમારી સાથે એક ખાસ વાત શેર કરીએ છીએ: {topic}. તમારો અભિપ્રાય શું છે? ✨','સારા વિચારો વહેંચીએ. આજનો વિષય: {topic}.','{topic} વિશે અમારી નવી માહિતી. સાથે રહેવા બદલ આભાર!'],ideas:['{topic} કેવી રીતે તૈયાર થાય છે તે બતાવો.','{topic} વિશે ત્રણ ઉપયોગી સૂચનો શેર કરો.','{topic} વિશેના એક સામાન્ય પ્રશ્નનો જવાબ આપો.'],bio:['{topic} વિશે માહિતી, નવા વિચારો અને ઉપયોગી સૂચનો. અમારી સાથે જોડાઓ.'],hooks:['{topic} વિશે જાણવાની એક મહત્વની વાત.']},
-'ਪੰਜਾਬੀ':{caption:['ਅੱਜ ਤੁਹਾਡੇ ਨਾਲ ਇੱਕ ਖਾਸ ਗੱਲ ਸਾਂਝੀ ਕਰ ਰਹੇ ਹਾਂ: {topic}. ਤੁਹਾਡੀ ਰਾਏ ਕੀ ਹੈ? ✨','ਚੰਗੇ ਵਿਚਾਰ ਸਾਂਝੇ ਕਰੀਏ। ਅੱਜ ਦਾ ਵਿਸ਼ਾ: {topic}.','{topic} ਬਾਰੇ ਸਾਡੀ ਨਵੀਂ ਜਾਣਕਾਰੀ। ਨਾਲ ਜੁੜੇ ਰਹਿਣ ਲਈ ਧੰਨਵਾਦ!'],ideas:['{topic} ਕਿਵੇਂ ਤਿਆਰ ਹੁੰਦਾ ਹੈ, ਦਿਖਾਓ।','{topic} ਬਾਰੇ ਤਿੰਨ ਲਾਭਦਾਇਕ ਸੁਝਾਅ ਸਾਂਝੇ ਕਰੋ।','{topic} ਬਾਰੇ ਆਮ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿਓ।'],bio:['{topic} ਬਾਰੇ ਜਾਣਕਾਰੀ, ਵਿਚਾਰ ਅਤੇ ਲਾਭਦਾਇਕ ਸੁਝਾਅ। ਸਾਡੇ ਨਾਲ ਜੁੜੋ।'],hooks:['{topic} ਬਾਰੇ ਇੱਕ ਜ਼ਰੂਰੀ ਗੱਲ।']},
-'ଓଡ଼ିଆ':{caption:['ଆଜି ଆପଣଙ୍କ ସହ ଏକ ବିଶେଷ କଥା ବାଣ୍ଟୁଛୁ: {topic}. ଆପଣଙ୍କ ମତ କ’ଣ? ✨','ଭଲ ଭାବନା ବାଣ୍ଟିବା। ଆଜିର ବିଷୟ: {topic}.','{topic} ବିଷୟରେ ଆମର ନୂଆ ସୂଚନା। ସାଥିରେ ରହିଥିବାରୁ ଧନ୍ୟବାଦ!'],ideas:['{topic} କିପରି ପ୍ରସ୍ତୁତ ହୁଏ ଦେଖାନ୍ତୁ।','{topic} ବିଷୟରେ ତିନୋଟି ଉପଯୋଗୀ ପରାମର୍ଶ ଦିଅନ୍ତୁ।'],bio:['{topic} ବିଷୟରେ ସୂଚନା, ଭାବନା ଓ ଉପଯୋଗୀ ପରାମର୍ଶ। ଆମ ସହ ଯୋଡ଼ି ରୁହନ୍ତୁ।'],hooks:['{topic} ବିଷୟରେ ଜାଣିବାକୁ ଥିବା ଏକ କଥା।']},
-'অসমীয়া':{caption:['আজি আপোনালোকৰ সৈতে এটা কথা ভাগ-বতৰা কৰিছোঁ: {topic}. আপোনাৰ মতামত কি? ✨','ভাল চিন্তা ভাগ-বতৰা কৰোঁ। আজিৰ বিষয়: {topic}.','{topic} সম্পৰ্কে আমাৰ নতুন খবৰ। লগত থকাৰ বাবে ধন্যবাদ!'],ideas:['{topic} কেনেকৈ প্ৰস্তুত কৰা হয় দেখুৱাওক।','{topic} সম্পৰ্কে তিনিটা উপযোগী পৰামৰ্শ দিয়ক।'],bio:['{topic} সম্পৰ্কে তথ্য, নতুন চিন্তা আৰু উপযোগী পৰামৰ্শ। আমাৰ সৈতে থাকক।'],hooks:['{topic} সম্পৰ্কে জানিবলগীয়া এটা কথা।']},
-'اردو':{caption:['آج آپ کے ساتھ ایک خاص بات شیئر کر رہے ہیں: {topic}۔ آپ کی رائے کیا ہے؟ ✨','اچھے خیالات بانٹتے ہیں۔ آج کا موضوع: {topic}۔','{topic} کے بارے میں ہماری نئی معلومات۔ ساتھ رہنے کا شکریہ!'],ideas:['دکھائیں کہ {topic} کیسے تیار ہوتا ہے۔','{topic} کے بارے میں تین مفید تجاویز شیئر کریں۔','{topic} سے متعلق عام سوال کا جواب دیں۔'],bio:['{topic} کے بارے میں معلومات، خیالات اور مفید تجاویز۔ ہمارے ساتھ جڑیں۔'],hooks:['{topic} کے بارے میں ایک اہم بات۔']}
-};
+
+// Set this after deploying worker/index.js. Keep the Gemini key on the server only.
+const AI_ENDPOINT = "https://YOUR-WORKER-NAME.YOUR-ACCOUNT.workers.dev";
 let latest=[];
-function fill(s,topic){return s.replaceAll('{topic}',topic||'this topic')}
-function makeItems(){
- const lang=$('language').value, kind=$('kind').value, topic=$('topic').value.trim()||$('audience').value, cta=$('cta').value.trim(), tone=$('tone').value;
- const data=library[lang]||library.English;let items=data[kind]||data.caption;
- if(kind==='hashtags'){const base=topic.toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N} ]/gu,'').trim().split(/\s+/).filter(Boolean).slice(0,4).map(w=>'#'+w);items=[...new Set([...base,'#PostNova','#CreativeIdeas','#ContentCreator','#IndiaCreators'])].join(' ');return [items];}
- if(kind==='ideas'){items=items.concat(lang==='English'?['Create a short FAQ post about '+topic+'.','Share a behind-the-scenes moment related to '+topic+'.']:[]);}
- if(kind==='hooks'&&!data.hooks)items=data.caption;
- if(kind==='bio'&&!data.bio)items=data.caption;
- return items.slice(0,5).map(s=>fill(s,topic)+(cta?' '+cta:''));
-}
-function render(){
- latest=makeItems();$('results').innerHTML=latest.map((t,i)=>'<article class="result"><div class="result-head"><strong>Option '+(i+1)+'</strong><button class="secondary" data-copy="'+i+'">Copy</button></div><p>'+escapeHtml(t)+'</p><div class="actions"><button class="secondary" data-save="'+i+'">Save draft</button></div></article>').join('');
-}
+let busy=false;
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function saved(){try{return JSON.parse(localStorage.getItem('postnova-drafts')||'[]')}catch{return []}}
 function store(a){localStorage.setItem('postnova-drafts',JSON.stringify(a));drawSaved()}
 function drawSaved(){const a=saved();$('savedList').innerHTML=a.length?a.map((x,i)=>'<div class="saved-item"><span>'+escapeHtml(x.text.slice(0,72))+'</span><button class="secondary" data-remove="'+i+'">Remove</button></div>').join(''):'<p class="hint">No saved drafts yet.</p>'}
-$('generate').addEventListener('click',render);
-$('clear').addEventListener('click',()=>{$('results').innerHTML='<div class="empty">Your results have been cleared.</div>';latest=[]});
-$('results').addEventListener('click',async e=>{const c=e.target.closest('[data-copy]');const s=e.target.closest('[data-save]');if(c){await navigator.clipboard.writeText(latest[+c.dataset.copy]);c.textContent='Copied';}if(s){const a=saved();a.unshift({text:latest[+s.dataset.save],lang:$('language').value,kind:$('kind').value});store(a);s.textContent='Saved';}});
+function setStatus(message,isError=false){$('status').textContent=message;$('status').style.color=isError?'#b42318':'#16745d';}
+async function generate(){
+ if(busy)return;
+ const topic=$('topic').value.trim();
+ if(topic.length<2){setStatus('Please enter a topic or product first.',true);$('topic').focus();return;}
+ if(AI_ENDPOINT.includes('YOUR-WORKER-NAME')){setStatus('AI setup is almost ready. The secure AI server still needs to be deployed and connected.',true);return;}
+ busy=true;$('generate').disabled=true;$('generate').textContent='Generating with AI…';setStatus('Connecting securely to PostNova AI…');
+ $('results').innerHTML='<div class="empty">✨ Gemini is creating fresh content for you…</div>';
+ try{
+  const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   kind:$('kind').value,language:$('language').value,audience:$('audience').value,tone:$('tone').value,topic,cta:$('cta').value.trim()
+  })});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'AI request failed. Please try again.');
+  latest=Array.isArray(data.items)?data.items:[];
+  if(!latest.length)throw new Error('The AI did not return any options. Please try again.');
+  $('results').innerHTML=latest.map((t,i)=>'<article class="result"><div class="result-head"><strong>AI option '+(i+1)+'</strong><button class="secondary" data-copy="'+i+'">Copy</button></div><p>'+escapeHtml(t)+'</p><div class="actions"><button class="secondary" data-save="'+i+'">Save draft</button></div></article>').join('');
+  setStatus('Generated '+latest.length+' original options with Gemini AI.');
+ }catch(error){$('results').innerHTML='<div class="empty">'+escapeHtml(error.message)+'</div>';setStatus(error.message,true);}
+ finally{busy=false;$('generate').disabled=false;$('generate').textContent='Generate content ✨';}
+}
+$('generate').addEventListener('click',generate);
+$('clear').addEventListener('click',()=>{$('results').innerHTML='<div class="empty">Your results have been cleared.</div>';latest=[];setStatus('');});
+$('results').addEventListener('click',async e=>{const c=e.target.closest('[data-copy]');const s=e.target.closest('[data-save]');if(c){try{await navigator.clipboard.writeText(latest[+c.dataset.copy]);c.textContent='Copied';}catch{setStatus('Copy was blocked by your browser. Select the text and copy it manually.',true);}}if(s){const a=saved();a.unshift({text:latest[+s.dataset.save],lang:$('language').value,kind:$('kind').value});store(a);s.textContent='Saved';}});
 $('savedList').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){const a=saved();a.splice(+b.dataset.remove,1);store(a)}});
-$('export').addEventListener('click',()=>{const a=saved();if(!a.length)return;const blob=new Blob([a.map((x,i)=>(i+1)+'. '+x.text).join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='postnova-saved-drafts.txt';link.click();URL.revokeObjectURL(url)});
+$('export').addEventListener('click',()=>{const a=saved();if(!a.length){setStatus('There are no saved drafts to export.',true);return;}const blob=new Blob([a.map((x,i)=>(i+1)+'. '+x.text).join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='postnova-saved-drafts.txt';link.click();URL.revokeObjectURL(url);});
 drawSaved();
 </script></body></html>
