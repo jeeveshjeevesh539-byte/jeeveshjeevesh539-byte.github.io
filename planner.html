@@ -49,9 +49,25 @@ body[data-theme="dark"] input::placeholder,
 body[data-theme="dark"] textarea::placeholder{color:#9aa8c5;opacity:1}
 body[data-theme="dark"] .empty{color:var(--nova-muted,#a3aecb)}
 
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700"><a href="dashboard.html">Dashboard</a><a href="studio.html">Studio</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="editorial-policy.html">Editorial Policy</a></nav></div></header>
+
+/* Editable 7-day planner */
+.week-panel{margin:0 0 20px}.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.day-card{min-width:0;border:1px solid var(--nova-line);background:var(--nova-surface);border-radius:13px;padding:11px}.day-card h3{font-size:13px;margin:0 0 7px;color:var(--nova-ink)}.day-card textarea{min-height:126px;font-size:13px;line-height:1.45;padding:9px}.save-state{font-size:11px;color:var(--nova-muted);margin-top:5px}.week-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.week-actions .secondary{font-size:12px}.week-note{font-size:12px;color:var(--nova-muted);margin:8px 0 0}@media(max-width:900px){.week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day-card textarea{min-height:105px}}</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700"><a href="dashboard.html">Dashboard</a><a href="studio.html">Studio</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="editorial-policy.html">Editorial Policy</a></nav></div></header>
 <section class="hero"><div class="wrap"><div style="font-size:11px;letter-spacing:1px;font-weight:800;color:#bde7ff">PLAN WITH PURPOSE</div><h1>Your content planner</h1><p>Add post ideas, choose a date and track each item from draft to published.</p></div></section>
-<main class="wrap main"><div class="layout"><section class="panel"><h2>Add a content task</h2><p class="muted">Your plan is saved in this browser on this device.</p><form id="taskForm"><label for="title">Post idea</label><input id="title" maxlength="120" required placeholder="Example: Introduce our new collection"><label for="date">Publish date</label><input id="date" type="date" required><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>WhatsApp</option><option>LinkedIn</option><option>Other</option></select><label for="type">Content type</label><select id="type"><option>Post</option><option>Story</option><option>Reel / Short</option><option>Video</option><option>Carousel</option></select><label for="status">Status</label><select id="status"><option>Idea</option><option>Draft</option><option>Ready</option><option>Published</option></select><label for="notes">Notes (optional)</label><textarea id="notes" maxlength="500" placeholder="Key points, caption reminder or creative direction"></textarea><button class="primary">Add to planner</button></form><p class="hint">This planner does not publish or schedule posts to social networks.</p></section>
+<main class="wrap main">
+<section class="panel week-panel" aria-labelledby="weekHeading">
+<div class="toolbar"><div><h2 id="weekHeading">Your editable 7-day plan</h2><p class="muted" style="margin:2px 0 0">Select any day and type your post idea. Changes save automatically on this device.</p></div></div>
+<div class="week-grid" id="weekGrid">
+<article class="day-card"><h3>Monday</h3><textarea data-week-day="Monday" aria-label="Monday post idea" maxlength="500" placeholder="Add your post idea for Monday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Tuesday</h3><textarea data-week-day="Tuesday" aria-label="Tuesday post idea" maxlength="500" placeholder="Add your post idea for Tuesday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Wednesday</h3><textarea data-week-day="Wednesday" aria-label="Wednesday post idea" maxlength="500" placeholder="Add your post idea for Wednesday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Thursday</h3><textarea data-week-day="Thursday" aria-label="Thursday post idea" maxlength="500" placeholder="Add your post idea for Thursday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Friday</h3><textarea data-week-day="Friday" aria-label="Friday post idea" maxlength="500" placeholder="Add your post idea for Friday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Saturday</h3><textarea data-week-day="Saturday" aria-label="Saturday post idea" maxlength="500" placeholder="Add your post idea for Saturday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+<article class="day-card"><h3>Sunday</h3><textarea data-week-day="Sunday" aria-label="Sunday post idea" maxlength="500" placeholder="Add your post idea for Sunday..."></textarea><div class="save-state" aria-live="polite">Saved on this device</div></article>
+</div>
+<div class="week-actions"><button class="secondary" type="button" id="copyWeek">Copy week plan</button><button class="secondary" type="button" id="resetWeek">Reset to sample week</button></div>
+<p class="week-note" id="weekMessage" role="status">Your weekly ideas stay in this browser after refreshing. They are not uploaded.</p>
+</section><div class="layout"><section class="panel"><h2>Add a content task</h2><p class="muted">Your plan is saved in this browser on this device.</p><form id="taskForm"><label for="title">Post idea</label><input id="title" maxlength="120" required placeholder="Example: Introduce our new collection"><label for="date">Publish date</label><input id="date" type="date" required><label for="platform">Platform</label><select id="platform"><option>Instagram</option><option>YouTube</option><option>Facebook</option><option>WhatsApp</option><option>LinkedIn</option><option>Other</option></select><label for="type">Content type</label><select id="type"><option>Post</option><option>Story</option><option>Reel / Short</option><option>Video</option><option>Carousel</option></select><label for="status">Status</label><select id="status"><option>Idea</option><option>Draft</option><option>Ready</option><option>Published</option></select><label for="notes">Notes (optional)</label><textarea id="notes" maxlength="500" placeholder="Key points, caption reminder or creative direction"></textarea><button class="primary">Add to planner</button></form><p class="hint">This planner does not publish or schedule posts to social networks.</p></section>
 <section class="panel"><div class="toolbar"><div><h2>Your plan</h2><p class="muted" style="margin:2px 0 0" id="count">0 tasks</p></div><div class="actions"><button class="secondary" id="export">Export CSV</button><button class="secondary" id="clear">Clear all</button></div></div><div id="tasks"><div class="empty">🗓️<br>Your plan is empty. Add your first content task.</div></div></section></div></main>
 <footer><div class="wrap">© <span id="year"></span> PostNova · Your ideas, organised. · <a style="color:inherit" href="privacy.html">Privacy Policy</a> · <a style="color:inherit" href="terms.html">Terms</a> · <a style="color:inherit" href="editorial-policy.html">Editorial Policy</a> · <a style="color:inherit" href="contact.html">Contact</a></div></footer>
 <script>
@@ -65,4 +81,36 @@ $('tasks').addEventListener('change',e=>{const id=e.target.dataset.status;if(id)
 $('clear').addEventListener('click',()=>{if(confirm('Clear every task in this planner?'))write([])});
 $('export').addEventListener('click',()=>{const a=read();if(!a.length){alert('There are no tasks to export yet.');return}const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[['Title','Date','Platform','Type','Status','Notes'],...a.map(t=>[t.title,t.date,t.platform,t.type,t.status,t.notes])];const csv=rows.map(r=>r.map(q).join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob);const link=document.createElement('a');link.href=u;link.download='postnova-content-plan.csv';link.click();URL.revokeObjectURL(u)});
 render();
-</script><script>(()=>{const key='postnova-theme',body=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{}const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';btn.setAttribute('aria-pressed',String(theme==='dark'))};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()})})();</script></body></html>
+</script>
+<script>
+(()=> {
+ const key='postnova-week-plan-v1';
+ const sample={
+  Monday:'Share a helpful tip related to your business.',
+  Tuesday:'Introduce a product, service or feature.',
+  Wednesday:'Post a customer FAQ with a clear answer.',
+  Thursday:'Share a behind-the-scenes photo or update.',
+  Friday:'Highlight a special offer or weekly update.',
+  Saturday:'Share a customer story or useful testimonial.',
+  Sunday:'Post a recap and invite ideas for next week.'
+ };
+ const fields=[...document.querySelectorAll('[data-week-day]')];
+ const message=document.getElementById('weekMessage');
+ let data={...sample};
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')data={...sample,...saved}}catch{}
+ function save(){try{localStorage.setItem(key,JSON.stringify(data));message.textContent='Saved automatically on this device.'}catch{message.textContent='Could not save in this browser. Check local storage settings.'}}
+ function paint(){fields.forEach(el=>{el.value=typeof data[el.dataset.weekDay]==='string'?data[el.dataset.weekDay]:''})}
+ fields.forEach(el=>el.addEventListener('input',()=>{data[el.dataset.weekDay]=el.value;save();const state=el.parentElement.querySelector('.save-state');if(state)state.textContent='Saved';}));
+ paint();
+ document.getElementById('copyWeek').addEventListener('click',async()=>{
+  const text=fields.map(el=>el.dataset.weekDay+'\n'+(data[el.dataset.weekDay]||'(No idea added)')).join('\n\n');
+  try{await navigator.clipboard.writeText(text);message.textContent='Week plan copied.'}
+  catch{const box=document.createElement('textarea');box.value=text;box.style.position='fixed';box.style.opacity='0';document.body.appendChild(box);box.select();try{document.execCommand('copy');message.textContent='Week plan copied.'}catch{message.textContent='Copy was blocked by this browser.'}box.remove()}
+ });
+ document.getElementById('resetWeek').addEventListener('click',()=>{
+  if(!confirm('Replace your current week plan with the sample week?'))return;
+  data={...sample};paint();save();message.textContent='Sample week restored and saved.';
+ });
+})();
+</script>
+<script>(()=>{const key='postnova-theme',body=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{}const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';btn.setAttribute('aria-pressed',String(theme==='dark'))};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()})})();</script></body></html>
