@@ -34,6 +34,55 @@ footer{background:#101b3b;color:#dce2fa;padding:48px 0 24px}.footgrid{display:gr
 body[data-theme="dark"]{color-scheme:dark;--bg:#0b1120;--surface:#141e32;--ink:#edf1ff;--muted:#a9b5d0;--line:#2a3853;--soft:#202b47;background:var(--bg);color:var(--ink)}
 body[data-theme="dark"] header{background:rgba(15,24,43,.94);border-color:var(--line)}body[data-theme="dark"] .brand{color:#edf1ff}body[data-theme="dark"] nav a{color:#c0c9e0}body[data-theme="dark"] .theme-toggle,body[data-theme="dark"] .menu,body[data-theme="dark"] .btn-outline{background:#1a2740;color:var(--ink);border-color:var(--line)}body[data-theme="dark"] .workspace{background:linear-gradient(180deg,#111a2d,#0b1120)}body[data-theme="dark"] .tool-card,body[data-theme="dark"] .panel,body[data-theme="dark"] .guide,body[data-theme="dark"] .faq details,body[data-theme="dark"] .more-guides{background:var(--surface);border-color:var(--line)}body[data-theme="dark"] .tool-icon{background:#252b50}body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#101a2c;color:var(--ink);border-color:#35445f}body[data-theme="dark"] .result,body[data-theme="dark"] .empty{background:#1a2740;border-color:var(--line);color:var(--ink)}body[data-theme="dark"] .smallbtn{background:#202d47;color:var(--ink);border-color:#3b4b68}body[data-theme="dark"] .day{background:var(--surface);border-color:var(--line)}body[data-theme="dark"] .preview-window{background:#17233a;color:#edf1ff;border-color:#536080}body[data-theme="dark"] .window-head{border-color:#34415d}body[data-theme="dark"] .preview-output{background:#202d47;color:#dce5fb}body[data-theme="dark"] .preview-output strong{color:#fff}body[data-theme="dark"] .preview-chip{background:#302c5d;color:#c8c0ff}body[data-theme="dark"] .trust{background:#111a2b;border-color:var(--line)}body[data-theme="dark"] .trust-row b{color:var(--ink)}body[data-theme="dark"] footer{background:#070d19}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* PostNova concept 1: premium minimal, bright blue and white */
+:root{color-scheme:light;--bg:#f5f8ff;--surface:#fff;--ink:#101b3b;--muted:#64728c;--line:#e1e9f7;--blue:#1765e8;--violet:#477ff0;--cyan:#39bde9;--soft:#eaf2ff;--navy:#10295b;--shadow:0 18px 55px rgba(30,70,140,.10)}
+body{background:#f5f8ff}
+.top{display:none}
+header{background:rgba(255,255,255,.94);border-bottom:1px solid #e5edfb}
+.brand{color:#10234b}
+.brand span{background:linear-gradient(110deg,#1765e8,#37a9ee);background-clip:text;color:transparent}
+nav a{color:#43516d}
+.theme-toggle,.menu{border-color:#dce7f7;background:#f7faff}
+.hero{padding:76px 0 66px;background:radial-gradient(ellipse at 78% 24%,#d8eaff 0,transparent 34%),radial-gradient(ellipse at 65% 92%,#e5f6ff 0,transparent 38%),linear-gradient(120deg,#f8fbff 0%,#eef5ff 58%,#e9f4ff 100%);color:#101b3b}
+.hero:before{opacity:.34;background-image:linear-gradient(#8bb8ee 1px,transparent 1px),linear-gradient(90deg,#8bb8ee 1px,transparent 1px);mask-image:linear-gradient(to bottom,#000,transparent 75%)}
+.eyebrow{border:1px solid #c9ddfb;background:#fff;color:#1765e8}
+.hero h1{color:#101b3b;letter-spacing:-3.2px}
+.hero h1 span{background:linear-gradient(95deg,#1765e8,#268edc);background-clip:text;color:transparent}
+.hero-copy{color:#40516f}
+.hero-note{color:#64728c}
+.hero .btn-outline{background:#fff;color:#17315f;border-color:#d4e2f7}
+.btn-primary{background:linear-gradient(110deg,#1765e8,#278ee9);box-shadow:0 10px 24px #1765e82b}
+.preview{max-width:510px}
+.glow{inset:8% -4% -6% 4%;background:linear-gradient(135deg,#7bb8ff,#79d8f0);filter:blur(48px);opacity:.45}
+.preview-window{border:1px solid #dce9fb;border-radius:24px;box-shadow:0 28px 75px #4279b52b;transform:rotate(0)}
+.window-head{border-color:#e8eef8}
+.preview-chip{background:#edf4ff;color:#1765e8}
+.preview-output{background:linear-gradient(135deg,#f0f5ff,#effaff);color:#43516d}
+.preview-output strong{color:#152b53}
+.preview-button{background:linear-gradient(100deg,#1765e8,#279de7)}
+.trust{background:#fff;border-color:#e5edfb}
+.trust-row{color:#65738d}
+.trust-row b{color:#14264a}
+.section-head .kicker{color:#1765e8}
+.tool-icon{background:linear-gradient(145deg,#eaf2ff,#e9faff);color:#1765e8}
+.tool-card:hover,.guide:hover{border-color:#b9d4fb;box-shadow:0 18px 45px rgba(30,90,170,.10)}
+.workspace{background:linear-gradient(180deg,#edf4ff,#f7faff)}
+.panel{box-shadow:0 12px 38px rgba(30,70,140,.06)}
+input:focus,select:focus,textarea:focus{outline:3px solid #1765e822;border-color:#1765e8}
+.result{background:#f7faff}
+.day b,.tag,.tool-card a,.guide a{color:#1765e8}
+footer{background:#10295b}
+body[data-theme="dark"] .hero{background:radial-gradient(ellipse at 78% 24%,#203d70 0,transparent 34%),linear-gradient(120deg,#101b32,#15294b 60%,#18365a);color:#f2f6ff}
+body[data-theme="dark"] .hero h1{color:#f2f6ff}
+body[data-theme="dark"] .hero-copy{color:#d2def5}
+body[data-theme="dark"] .hero-note{color:#b7c8e8}
+body[data-theme="dark"] .eyebrow{background:#1a2b49;border-color:#405d87;color:#9ec8ff}
+body[data-theme="dark"] .hero .btn-outline{background:#1a2b49;color:#eef4ff;border-color:#476084}
+body[data-theme="dark"] .preview-window{background:#17233a}
+body[data-theme="dark"] .trust{background:#111a2b}
+body[data-theme="dark"] .result{background:#1a2740}
+
 </style>
 </head>
 <body>
