@@ -79,7 +79,7 @@ export default {
         "Do not invent prices, discounts, product features, locations, awards, guarantees, contact details, statistics or factual claims. If a detail was not supplied, leave it out.",
         "Use specific wording connected to the topic instead of generic motivational filler. Keep captions concise and readable.",
         kind === "hashtags" ? "Return only 12 to 18 relevant hashtags, separated by spaces. No caption or explanation." : "Return only the requested usable options, without numbering inside the text.",
-        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
+        isInstagramNameRequest ? "For this Instagram username task, return exactly 15 separate items. Each item must contain one username, a short explanation and a short bio. Ensure underscore placements are mixed between the beginning, middle and end, and keep handles 5 to 12 characters where possible." : "",\n        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
       ].join("\n");
 
       const result = await env.AI.run(MODEL, {
@@ -88,7 +88,7 @@ export default {
           { role: "user", content: prompt }
         ],
         temperature: 0.8,
-        max_completion_tokens: 900,
+        max_completion_tokens: isInstagramNameRequest ? 1800 : 900,
         chat_template_kwargs: { enable_thinking: false }
       });
       const payload = result?.result ?? result;
@@ -112,7 +112,7 @@ export default {
       } catch {
         return json({ error: "The AI response could not be read. Please try again." }, 502);
       }
-      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, 8) : [];
+      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, isInstagramNameRequest ? 15 : 8) : [];
       if (!items.length) return json({ error: "No content was generated. Please try another topic." }, 502);
       return json({ items });
     } catch (error) {
