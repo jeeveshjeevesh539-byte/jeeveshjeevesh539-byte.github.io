@@ -3,284 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="PostNova offers social media caption ideas, hashtags, post planners and creative tools for India's creators, students and small businesses.">
- <meta name="theme-color" content="#102a43">
+<meta name="description" content="PostNova helps creators, students and small businesses create social media captions, discover post ideas, find hashtags and plan content.">
+<meta name="theme-color" content="#101b3b">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PostNova — Free Social Media Tools for India">
-<meta property="og:description" content="Create captions, discover post ideas, find hashtags and plan social content with PostNova.">
+<meta property="og:title" content="PostNova — Your ideas, powered by AI">
+<meta property="og:description" content="Create better social content with simple tools, useful ideas and AI assistance.">
 <meta name="twitter:card" content="summary">
-
- <title>PostNova — India's Creative Hub</title>
+<title>PostNova — Your Ideas, Powered by AI</title>
 <style>
-:root{--navy:#102a43;--blue:#2563eb;--cyan:#dff6f4;--ink:#172b4d;--muted:#62748a;--paper:#f6f9fc;--white:#fff;--line:#e3eaf2;--gold:#ffcf70}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
-a{color:inherit}.wrap{width:min(1120px,92%);margin:auto}.top{background:var(--navy);color:#dbeafe;font-size:13px;padding:8px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;font-size:23px;letter-spacing:-.8px;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;color:#52657b;font-size:14px;font-weight:650}nav a:hover{color:var(--blue)}.menu{display:none;border:0;background:#eef4ff;padding:9px 12px;border-radius:10px}
-.hero{background:radial-gradient(circle at 85% 15%,#265e92 0,#102a43 38%,#0c2036 100%);color:#fff;padding:76px 0 70px;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}.eyebrow{display:inline-flex;background:#ffffff18;border:1px solid #ffffff35;padding:7px 12px;border-radius:30px;font-size:12px;font-weight:750;letter-spacing:.5px;color:#d8f5ff}.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;letter-spacing:-2px;margin:20px 0}.hero h1 em{font-style:normal;color:var(--gold)}.hero p{color:#d5e3f1;font-size:17px;max-width:610px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:750;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:var(--gold);color:#26384c}.secondary{border:1px solid #ffffff60;color:#fff;background:#ffffff12}.hero-card{background:#fff;color:var(--ink);padding:22px;border-radius:22px;box-shadow:0 25px 60px #07182b55;transform:none}.hero-card .mini{color:var(--muted);font-size:12px;font-weight:750}.sample{background:#f2f7ff;border-radius:14px;padding:16px;margin-top:13px}.sample strong{display:block;font-size:17px;margin-bottom:7px}.sample p{font-size:13px;color:#52657b;margin:0}.pill{display:inline-block;border-radius:20px;background:#e4f6f3;color:#16736d;padding:5px 9px;font-size:11px;font-weight:750;margin:3px}
-section{padding:68px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 32px}.kicker{color:var(--blue);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:1.2px}.section-head h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.2px;line-height:1.15;margin:9px 0}.section-head p{color:var(--muted);margin:0}.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tool-card,.panel,.guide{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 20px #1c35500a}.tool-icon{width:42px;height:42px;border-radius:13px;background:#eaf2ff;display:grid;place-items:center;font-size:21px}.tool-card h3{margin:14px 0 5px;font-size:18px}.tool-card p{margin:0;color:var(--muted);font-size:14px}.tool-card a{display:inline-block;margin-top:14px;color:var(--blue);font-weight:750;text-decoration:none;font-size:13px}
-.workspace{background:#eef4fa}.workspace-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}.panel h3{margin:0 0 6px}.muted{color:var(--muted);font-size:13px;margin-top:0}label{display:block;font-size:13px;font-weight:750;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d7e1ec;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}textarea{min-height:90px;resize:vertical}.generate{background:var(--blue);color:#fff;width:100%;margin-top:16px}.result{border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:12px;background:#fbfdff}.result p{white-space:pre-wrap;margin:0 0 12px;font-size:14px}.smallbtn{border:1px solid #cbd8e7;background:#fff;border-radius:9px;padding:7px 10px;font-weight:700;font-size:12px;cursor:pointer}.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.empty{padding:35px 15px;text-align:center;color:var(--muted);border:1px dashed #cbd8e7;border-radius:13px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:#fff;border:1px solid var(--line);padding:12px;border-radius:12px;min-height:104px}.day b{font-size:12px;color:var(--blue)}.day p{font-size:12px;color:#52657b;margin:7px 0 0}
-.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guide h3{margin:8px 0;font-size:17px}.guide p,.guide li{font-size:13px;color:var(--muted)}.guide ul{padding-left:18px}.guide .tag{font-size:11px;color:var(--blue);font-weight:800}
-.faq{max-width:800px;margin:auto}.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:9px 0}.faq summary{font-weight:750;cursor:pointer}.faq p{font-size:14px;color:var(--muted);margin-bottom:0}
-.ad-note{border:1px dashed #b9c8d8;background:#f8fbff;border-radius:13px;text-align:center;color:#75869a;padding:16px;font-size:12px;margin:24px auto;max-width:760px}.ad-note b{display:block;color:#60758c;margin-bottom:3px}
-footer{background:#0d2238;color:#d5e3f1;padding:45px 0 25px}.footgrid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:30px}.footgrid h3,.footgrid h4{color:#fff}.footgrid p,.footgrid a{color:#b7c8d9;font-size:13px}.footgrid a{display:block;text-decoration:none;margin:6px 0}.copyright{border-top:1px solid #ffffff20;margin-top:28px;padding-top:17px;color:#91a7bc;font-size:12px}
-.notice{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:800px){.hero-grid,.workspace-grid{grid-template-columns:1fr}.hero-card{max-width:480px}.tools-grid,.guides{grid-template-columns:repeat(2,1fr)}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:16px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.menu{display:block}.nav.open nav{display:flex}.footgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:540px){.tools-grid,.guides{grid-template-columns:1fr}.hero{padding:55px 0}.calendar-grid{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr}section{padding:52px 0}}
-
-/* PostNova professional visual refinement */
-:root{--blue:#315eea;--navy:#102a43;--line:#dce6f0}
-body{background:#f7f9fc}
-.top{background:linear-gradient(90deg,#0b1f35,#153c5d)}
-header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
-.brand{font-size:25px;letter-spacing:-1.1px}
-nav a{transition:color .2s ease}
-.hero{position:relative;background:radial-gradient(ellipse at 82% 18%,#2b6c9c 0,#163d5d 32%,#0b2036 76%)}
-.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;right:-125px;bottom:-220px;pointer-events:none}
-.hero-grid{position:relative;z-index:1}
-.hero h1{max-width:680px;font-weight:850;letter-spacing:-2.8px}
-.hero p{line-height:1.75}
-.hero-card{border:1px solid #ffffff70;box-shadow:0 28px 70px #06172b66}
-.btn{transition:transform .2s ease,box-shadow .2s ease}
-.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #07182b25}
-.tool-card,.panel,.guide{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.tool-card:hover,.guide:hover{transform:translateY(-4px);border-color:#b9cafa;box-shadow:0 15px 34px #183b6214}
-.tool-icon{background:linear-gradient(145deg,#eaf2ff,#e8f7fb)}
-input:focus,select:focus,textarea:focus{outline:3px solid #315eea22;border-color:#315eea}
-.generate{box-shadow:0 8px 18px #315eea30}
-.result:hover{border-color:#b9cafa}
-.day{transition:transform .2s ease,box-shadow .2s ease}
-.day:hover{transform:translateY(-2px);box-shadow:0 8px 18px #183b6210}
-section{scroll-margin-top:82px}
-:focus-visible{outline:3px solid #f0b84b;outline-offset:3px}
-@media(max-width:800px){.hero h1{letter-spacing:-1.8px}.hero-grid{gap:30px}}
-@media(max-width:540px){.hero h1{font-size:clamp(37px,11vw,52px);line-height:1.08}.hero p{font-size:15px}.actions .btn{width:100%}.tool-card,.panel,.guide{padding:19px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-
-
-/* PostNova futuristic system v1: responsive glass surfaces + accessible themes */
-:root{color-scheme:light;--nova-bg:#f5f7ff;--nova-surface:#fff;--nova-ink:#17213d;--nova-muted:#66718d;--nova-line:#e3e8f5;--nova-accent:#6658f5;--nova-glow:#9a8cff}
-body{background:radial-gradient(ellipse at 12% 0%,#e9e7ff 0,transparent 34%),var(--nova-bg);color:var(--nova-ink);transition:background .25s,color .25s}
-header{background:color-mix(in srgb,var(--nova-surface) 86%,transparent);backdrop-filter:blur(18px);border-color:var(--nova-line)}
-.brand span{color:var(--nova-accent)}
-.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--nova-line);background:var(--nova-surface);color:var(--nova-ink);border-radius:999px;padding:9px 13px;font:700 12px/1 system-ui;cursor:pointer;box-shadow:0 5px 18px #4338ca12}
-.hero{background:radial-gradient(ellipse at 78% 18%,#6d5df8 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#0d9fba 0,transparent 32%),linear-gradient(125deg,#10152f,#191d49 54%,#25205e);position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#ffffff16 1px,transparent 1px),linear-gradient(90deg,#ffffff16 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}
-.hero-card,.panel,.tool-card,.guide,.faq details,.day{background:var(--nova-surface);color:var(--nova-ink);border:1px solid var(--nova-line);box-shadow:0 12px 36px #24205c0b}
-.hero-card{border-radius:24px;box-shadow:0 24px 80px #090d2d66,0 0 0 1px #ffffff25}
-.tool-card,.guide,.panel{border-radius:20px}
-.tool-card:hover,.guide:hover{border-color:#aaa2ff;box-shadow:0 18px 48px #6255f51c}
-.workspace{background:color-mix(in srgb,var(--nova-bg) 78%,#dcd9ff)}
-input,select,textarea{background:var(--nova-surface);color:var(--nova-ink);border-color:var(--nova-line)}
-.result,.sample{background:color-mix(in srgb,var(--nova-surface) 88%,#aaa2ff);border-color:var(--nova-line);color:var(--nova-ink)}
-.muted,.tool-card p,.guide p,.guide li,.section-head p{color:var(--nova-muted)}
-.kicker,.tool-card a{color:var(--nova-accent)}
-.primary,.generate{background:linear-gradient(110deg,#5b55ed,#8a55e8);color:#fff;box-shadow:0 9px 26px #6658f53b}
-footer{background:#0c1028}
-@media(max-width:800px){.theme-toggle{margin-left:auto;margin-right:8px}}
-body[data-theme="dark"]{color-scheme:dark;--nova-bg:#0b1020;--nova-surface:#141b30;--nova-ink:#edf0ff;--nova-muted:#a3aecb;--nova-line:#2b3552;--nova-accent:#a99cff;--nova-glow:#8e7bff;background:radial-gradient(ellipse at 12% 0%,#282052 0,transparent 36%),var(--nova-bg)}
-body[data-theme="dark"] header{background:#10172beF}
-body[data-theme="dark"] .workspace{background:#10172a}
-body[data-theme="dark"] .hero{background:radial-gradient(ellipse at 78% 18%,#5944c9 0,transparent 34%),radial-gradient(ellipse at 12% 90%,#075c70 0,transparent 32%),linear-gradient(125deg,#080d1d,#111735 54%,#1d1747)}
-body[data-theme="dark"] .top{background:#090e1d}
-body[data-theme="dark"] .sample,body[data-theme="dark"] .result,body[data-theme="dark"] .empty{background:#1b2440;color:var(--nova-ink);border-color:var(--nova-line)}
-body[data-theme="dark"] .pill{background:#193e43;color:#8ce5d4}
-body[data-theme="dark"] .smallbtn,body[data-theme="dark"] .secondary{background:#202a46;color:#edf0ff;border-color:#394567}
-body[data-theme="dark"] nav a{color:#c2cbea}
-body[data-theme="dark"] .menu{background:#202a46;color:#fff}
-body[data-theme="dark"] .ad-note{background:#151e34;border-color:#394567;color:#a3aecb}
-body[data-theme="dark"] .day p{color:#a3aecb}
-:focus-visible{outline:3px solid #a99cff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-
-
-/* Dark-mode contrast and readability improvements */
-body[data-theme="dark"] .brand{color:var(--nova-ink,var(--ink,#edf0ff))!important}
-body[data-theme="dark"] .hero-card{color:var(--nova-ink,#edf0ff)}
-body[data-theme="dark"] .hero-card .mini,
-body[data-theme="dark"] .hero-card .sample p,
-body[data-theme="dark"] .hero-card [style*="color:#62748a"],
-body[data-theme="dark"] .hero-card [style*="color: #62748a"]{color:var(--nova-muted,#a3aecb)!important}
-body[data-theme="dark"] .status{background:#173b34!important;color:#a7f3d0!important}
-body[data-theme="dark"] .note{background:#29233f!important;border-color:#514477!important;color:#e8e2ff!important}
-body[data-theme="dark"] .card h3,
-body[data-theme="dark"] .panel h2,
-body[data-theme="dark"] .task h3,
-body[data-theme="dark"] .result strong,
-body[data-theme="dark"] .saved-item{color:var(--nova-ink,#edf0ff)}
-body[data-theme="dark"] input::placeholder,
-body[data-theme="dark"] textarea::placeholder{color:#9aa8c5;opacity:1}
-body[data-theme="dark"] .empty{color:var(--nova-muted,#a3aecb)}
-
-
-/* Professional PostNova palette: clean white, deep navy and restrained blue */
-:root{color-scheme:light;--nova-bg:#f5f7fa;--nova-surface:#ffffff;--nova-ink:#172b4d;--nova-muted:#64748b;--nova-line:#e2e8f0;--nova-accent:#2457a6}
-body{background:#f5f7fa;color:#172b4d}
-.top{background:#142b49;color:#e8eef7}
-header{background:rgba(255,255,255,.97);border-bottom:1px solid #e2e8f0}
-.brand{color:#142b49}
-.brand span{color:#2563a6}
-nav a{color:#52647a}
-.hero{background:linear-gradient(118deg,#102b4c 0%,#173f68 58%,#24577b 100%)}
-.hero:before{opacity:.07}
-.hero:after{border-color:#ffffff14}
-.hero h1 em{color:#a9d5ee}
-.eyebrow{background:#ffffff12;border-color:#ffffff35;color:#e6f2fb}
-.hero-card{background:#fff;color:#172b4d;border:1px solid #ffffff55;box-shadow:0 22px 55px #07182b35}
-.sample{background:#f2f6fa}
-.pill{background:#e7f1f8;color:#24577b}
-section{background:#f5f7fa}
-.workspace{background:#edf2f7}
-.tool-card,.panel,.guide,.faq details,.day{background:#fff;border-color:#e2e8f0;box-shadow:0 5px 20px #152b4509}
-.tool-icon{background:#edf3f9}
-.kicker,.tool-card a,.day b{color:#245b91}
-.primary{background:#dceaf6;color:#173b5b}
-.generate{background:#245b91;color:#fff;box-shadow:0 7px 18px #245b9126}
-input:focus,select:focus,textarea:focus{outline:3px solid #245b9120;border-color:#245b91}
-.result{background:#f8fafc;border-color:#e2e8f0}
-footer{background:#10243d}
-body[data-theme="dark"]{color-scheme:dark;--nova-bg:#0d1522;--nova-surface:#172235;--nova-ink:#edf3fa;--nova-muted:#a8b6c8;--nova-line:#2b3b51;--nova-accent:#8db9e5;background:#0d1522;color:#edf3fa}
-body[data-theme="dark"] header{background:#111d2e;border-color:#2b3b51}
-body[data-theme="dark"] .top{background:#0a1422}
-body[data-theme="dark"] .hero{background:linear-gradient(118deg,#0b1d33 0%,#123252 58%,#194365 100%)}
-body[data-theme="dark"] .hero h1 em{color:#9ac9e8}
-body[data-theme="dark"] .workspace,body[data-theme="dark"] section{background:#101a2a}
-body[data-theme="dark"] .tool-card,body[data-theme="dark"] .panel,body[data-theme="dark"] .guide,body[data-theme="dark"] .faq details,body[data-theme="dark"] .day,body[data-theme="dark"] .hero-card{background:#172235;border-color:#2b3b51;color:#edf3fa}
-body[data-theme="dark"] .sample,body[data-theme="dark"] .result,body[data-theme="dark"] .empty{background:#1d2b40;border-color:#34465e;color:#edf3fa}
-body[data-theme="dark"] .sample p,body[data-theme="dark"] .day p{color:#b5c2d2}
-body[data-theme="dark"] .pill{background:#203b53;color:#b9ddf4}
-body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#111d2e;color:#edf3fa;border-color:#34465e}
-body[data-theme="dark"] .primary{background:#294b6b;color:#f2f7fc}
-body[data-theme="dark"] .generate{background:#3975aa;color:#fff}
-body[data-theme="dark"] .smallbtn{background:#203047;color:#edf3fa;border-color:#40536d}
-body[data-theme="dark"] nav a{color:#c4d0df}
-body[data-theme="dark"] .menu{background:#203047;color:#edf3fa}
-body[data-theme="dark"] footer{background:#080f1b}
-
+:root{color-scheme:light;--bg:#f7f9ff;--surface:#fff;--ink:#17213d;--muted:#66718a;--line:#e5e9f4;--blue:#5b5ce2;--violet:#8758e8;--cyan:#31b9d4;--soft:#eef0ff;--navy:#101b3b;--shadow:0 18px 55px rgba(30,38,91,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}
+.top{background:#101b3b;color:#e7eaff;font-size:12px;padding:8px 0}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:74px;display:flex;align-items:center;gap:25px}.brand{font-size:25px;font-weight:900;letter-spacing:-1.3px;text-decoration:none;color:#17213d;white-space:nowrap}.brand span{background:linear-gradient(110deg,var(--blue),var(--violet));background-clip:text;color:transparent}nav{display:flex;align-items:center;gap:23px;margin-left:auto}nav a{text-decoration:none;color:#59647d;font-size:13px;font-weight:700}nav a:hover{color:var(--blue)}.nav-actions{display:flex;align-items:center;gap:9px}.theme-toggle,.menu{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 12px;font:700 12px system-ui;cursor:pointer}.menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 19px;text-decoration:none;font-size:14px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.btn-primary{color:#fff;background:linear-gradient(110deg,var(--blue),var(--violet));box-shadow:0 10px 24px #6258e53b}.btn-outline{color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:83px 0 76px;background:radial-gradient(ellipse at 83% 18%,#6d62f4 0,transparent 31%),radial-gradient(ellipse at 70% 90%,#1d91b9 0,transparent 34%),linear-gradient(125deg,#101b3b 0%,#20235b 58%,#34256b 100%);color:#fff;isolation:isolate}.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff40;background:#ffffff12;color:#e8eaff;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}.hero h1{font-size:clamp(43px,6vw,70px);line-height:1.02;letter-spacing:-3.6px;margin:22px 0 17px;max-width:690px}.hero h1 span{background:linear-gradient(95deg,#9de8ff,#c3a9ff 70%);background-clip:text;color:transparent}.hero-copy{font-size:17px;color:#d9defb;max-width:590px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero .btn-outline{background:#ffffff12;color:#fff;border-color:#ffffff55}.hero-note{font-size:12px;color:#c2c9ee;margin-top:18px}
+.preview{position:relative;max-width:500px;margin-left:auto}.glow{position:absolute;inset:8% -4% -6% 4%;background:linear-gradient(135deg,#7b65ff,#29bdd0);filter:blur(55px);opacity:.45;border-radius:40px}.preview-window{position:relative;background:#fff;color:#1c2441;border:1px solid #ffffff70;border-radius:22px;padding:19px;box-shadow:0 30px 90px #080d2d70;transform:rotate(1deg)}.window-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0f7;padding-bottom:13px}.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;background:#d7dbea;border-radius:50%}.window-label{font-size:11px;color:#8991a8;font-weight:800}.preview-title{font-size:18px;font-weight:850;margin:18px 0 3px}.preview-sub{font-size:11px;color:#8991a8}.preview-chip{display:inline-block;background:#f0efff;color:#6258d7;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800;margin:12px 4px 0 0}.preview-output{margin-top:14px;padding:15px;border-radius:13px;background:linear-gradient(135deg,#f5f6ff,#f0fbff);font-size:13px;color:#45516e}.preview-output strong{display:block;color:#202a4b;margin-bottom:5px}.preview-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:10px;color:#8a93a9}.preview-button{background:linear-gradient(100deg,#5b5ce2,#8758e8);color:white;padding:7px 11px;border-radius:8px;font-size:10px;font-weight:800}
+.trust{padding:20px 0;background:var(--surface);border-bottom:1px solid var(--line)}.trust-row{display:flex;align-items:center;justify-content:center;gap:35px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-weight:700}.trust-row span{display:flex;align-items:center;gap:8px}.trust-row b{color:var(--ink);font-size:13px}
+section{padding:76px 0;scroll-margin-top:84px}.section-head{max-width:700px;margin:0 auto 35px;text-align:center}.kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);font-weight:900}.section-head h2{font-size:clamp(29px,4vw,43px);line-height:1.12;letter-spacing:-1.7px;margin:10px 0 12px}.section-head p{margin:0;color:var(--muted);font-size:15px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tool-card,.panel,.guide{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 25px #18224a08}.tool-card{padding:23px;transition:transform .2s,border-color .2s,box-shadow .2s}.tool-card:hover,.guide:hover{transform:translateY(-4px);border-color:#c7c4ff;box-shadow:var(--shadow)}.tool-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#efefff,#e7faff);font-size:21px}.tool-card h3{font-size:17px;margin:15px 0 5px}.tool-card p{font-size:13px;color:var(--muted);margin:0}.tool-card a,.guide a{display:inline-block;margin-top:14px;color:var(--blue);font-size:13px;font-weight:800;text-decoration:none}
+.workspace{background:linear-gradient(180deg,#f0f2ff,#f7f9ff)}.workspace-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:start}.panel{padding:23px}.panel h3{margin:0 0 4px;font-size:18px}.muted{color:var(--muted);font-size:13px;margin:0}label{display:block;margin:14px 0 6px;font-size:12px;font-weight:800}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce1ef;border-radius:10px;background:#fff;color:#202943;font:inherit;font-size:13px}textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #5b5ce222;border-color:#5b5ce2}.generate{width:100%;margin-top:17px}.notice{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.6}.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.smallbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}.result{padding:14px;border:1px solid var(--line);background:#fafbff;border-radius:12px;margin-top:10px}.result p{white-space:pre-wrap;font-size:13px;margin:0 0 10px}.empty{padding:36px 14px;text-align:center;border:1px dashed #cfd5e6;border-radius:12px;color:var(--muted);font-size:13px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.day{min-height:115px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px}.day b{font-size:10px;letter-spacing:.5px;color:var(--blue)}.day p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.guide{padding:20px;transition:transform .2s,border-color .2s,box-shadow .2s}.guide h3{font-size:16px;margin:8px 0}.guide p,.guide li{font-size:12px;color:var(--muted)}.guide ul{padding-left:18px}.tag{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:.7px}.more-guides{margin-top:22px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.more-guides h3{margin:0 0 8px}.more-guides ul{display:flex;gap:12px 25px;flex-wrap:wrap;padding-left:18px;margin-bottom:0}.more-guides a{font-size:13px;color:var(--blue)}
+.faq{max-width:820px;margin:auto}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:9px 0}.faq summary{font-size:14px;font-weight:800;cursor:pointer}.faq p{font-size:13px;color:var(--muted);margin-bottom:0}.ad-note{max-width:760px;margin:25px auto;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;padding:14px;color:var(--muted);font-size:11px}
+footer{background:#101b3b;color:#dce2fa;padding:48px 0 24px}.footgrid{display:grid;grid-template-columns:1.3fr .8fr .9fr;gap:35px}.footgrid .brand{color:#fff}.footgrid h4{color:#fff;margin:4px 0 12px}.footgrid p,.footgrid a{font-size:12px;color:#b9c3e1}.footgrid a{display:block;text-decoration:none;margin:7px 0}.footgrid a:hover{color:#fff}.copyright{border-top:1px solid #ffffff20;margin-top:28px;padding-top:17px;color:#9ca9ce;font-size:11px}
+:focus-visible{outline:3px solid #8b83ff;outline-offset:3px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr  .85fr;gap:28px}.hero h1{font-size:clamp(42px,6vw,58px)}nav{gap:14px}.nav{gap:14px}.calendar-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.nav{height:68px}.menu{display:block;margin-left:auto}.nav-actions{margin-left:0}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--surface);padding:17px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;margin:0} .nav.open nav{display:flex}.hero{padding:60px 0}.hero-grid,.workspace-grid{grid-template-columns:1fr}.preview{margin:5px auto 0;width:min(100%,500px)}.hero h1{letter-spacing:-2px}.tools-grid,.guides{grid-template-columns:repeat(2,1fr)}.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.top .wrap{justify-content:center;text-align:center}.top .wrap span:last-child{display:none}.brand{font-size:22px}.theme-toggle{padding:8px}.hero{padding:53px 0}.hero h1{font-size:44px}.hero-copy{font-size:15px}.actions .btn{width:100%}.tools-grid,.guides{grid-template-columns:1fr}.calendar-grid{grid-template-columns:repeat(2,1fr)}section{padding:56px 0}.footgrid{grid-template-columns:1fr}.trust-row{gap:13px 22px}}
+body[data-theme="dark"]{color-scheme:dark;--bg:#0b1120;--surface:#141e32;--ink:#edf1ff;--muted:#a9b5d0;--line:#2a3853;--soft:#202b47;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] header{background:rgba(15,24,43,.94);border-color:var(--line)}body[data-theme="dark"] .brand{color:#edf1ff}body[data-theme="dark"] nav a{color:#c0c9e0}body[data-theme="dark"] .theme-toggle,body[data-theme="dark"] .menu,body[data-theme="dark"] .btn-outline{background:#1a2740;color:var(--ink);border-color:var(--line)}body[data-theme="dark"] .workspace{background:linear-gradient(180deg,#111a2d,#0b1120)}body[data-theme="dark"] .tool-card,body[data-theme="dark"] .panel,body[data-theme="dark"] .guide,body[data-theme="dark"] .faq details,body[data-theme="dark"] .more-guides{background:var(--surface);border-color:var(--line)}body[data-theme="dark"] .tool-icon{background:#252b50}body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea{background:#101a2c;color:var(--ink);border-color:#35445f}body[data-theme="dark"] .result,body[data-theme="dark"] .empty{background:#1a2740;border-color:var(--line);color:var(--ink)}body[data-theme="dark"] .smallbtn{background:#202d47;color:var(--ink);border-color:#3b4b68}body[data-theme="dark"] .day{background:var(--surface);border-color:var(--line)}body[data-theme="dark"] .preview-window{background:#17233a;color:#edf1ff;border-color:#536080}body[data-theme="dark"] .window-head{border-color:#34415d}body[data-theme="dark"] .preview-output{background:#202d47;color:#dce5fb}body[data-theme="dark"] .preview-output strong{color:#fff}body[data-theme="dark"] .preview-chip{background:#302c5d;color:#c8c0ff}body[data-theme="dark"] .trust{background:#111a2b;border-color:var(--line)}body[data-theme="dark"] .trust-row b{color:var(--ink)}body[data-theme="dark"] footer{background:#070d19}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>Made for India's creators, students and small businesses 🇮🇳</span><span>Made to help your next post feel easier ✦</span></div></div>
-<header><div class="wrap nav" id="nav"><a class="brand" href="#home">Post<span>Nova</span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark mode</span></button><button class="menu" onclick="document.getElementById('nav').classList.toggle('open')">Menu ☰</button><nav><a href="dashboard.html">Dashboard</a><a href="#tools">Free tools</a><a href="studio.html">Content studio</a><a href="planner.html">Post planner</a><a href="#guides">Guides</a><a href="#about">About</a></nav></div></header>
+<div class="top"><div class="wrap"><span>✦ A creative workspace for India's creators, students and small businesses</span><span>Ideas to impact, one post at a time.</span></div></div>
+<header><div class="wrap nav" id="nav"><a class="brand" href="#home">Post<span>Nova</span></a><nav aria-label="Main navigation"><a href="dashboard.html">Dashboard</a><a href="#tools">AI tools</a><a href="studio.html">Content studio</a><a href="planner.html">Post planner</a><a href="#guides">Guides</a><a href="#about">About</a></nav><div class="nav-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">☾ <span>Dark</span></button><button class="menu" type="button" aria-label="Open navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button></div></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div>
- <span class="eyebrow">✦ MADE FOR INDIA'S CREATORS 🇮🇳</span>
- <h1>Create boldly.<br><em>Grow together.</em></h1>
- <p>Discover fresh post ideas, create engaging captions and plan your content. Make every social media post more creative with PostNova.</p><div class="actions"><a class="btn primary" href="studio.html">Open Content Studio →</a><a class="btn secondary" href="#tools">Explore free tools</a></div></div><div class="hero-card"><div class="mini">A LITTLE POST INSPIRATION</div><div class="sample"><span class="pill">LOCAL BUSINESS</span><strong>Freshly made, just for you! ☕</strong><p>Good days start with good coffee. Drop by today and find your new favourite sip.</p></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><span style="font-size:12px;color:#62748a">Ready for your next post?</span><span style="font-size:20px">✍️ ✨</span></div></div></div></section>
-<section id="tools"><div class="wrap"><div class="section-head"><div class="kicker">THE TOOLBOX</div><h2>Your creativity deserves better tools.</h2><p>Start with a simple idea, then make it your own. Use free tools and AI-assisted content generation in PostNova Studio.</p></div><div class="tools-grid">
-<div class="tool-card"><div class="tool-icon">✍️</div><h3>Caption generator</h3><p>Get caption starters for shops, cafés, salons, tuition centres and more.</p><a href="studio.html">Open Content Studio →</a></div>
-<div class="tool-card"><div class="tool-icon">#️⃣</div><h3>Hashtag ideas</h3><p>Build a relevant set of hashtags from your business type and topic.</p><a href="#studio">Make hashtags →</a></div>
-<div class="tool-card"><div class="tool-icon">💡</div><h3>Post idea generator</h3><p>Find easy ideas for product, behind-the-scenes and customer posts.</p><a href="#studio">Find post ideas →</a></div>
-<div class="tool-card"><div class="tool-icon">🗓️</div><h3>7-day post planner</h3><p>A simple weekly plan to help you stay consistent without overthinking.</p><a href="#calendar">Open planner →</a></div>
+<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">✦ YOUR CREATIVE AI WORKSPACE</span><h1>Your ideas.<br><span>Powered by AI.</span></h1><p class="hero-copy">Turn a little inspiration into content worth sharing. Create captions, discover fresh post ideas and plan your next move with PostNova.</p><div class="actions"><a class="btn btn-primary" href="studio.html">Start creating <span aria-hidden="true">→</span></a><a class="btn btn-outline" href="#tools">Explore free tools</a></div><p class="hero-note">Simple to start · Made for everyone · Indian language options</p></div>
+<div class="preview"><div class="glow"></div><div class="preview-window"><div class="window-head"><div class="dots"><i></i><i></i><i></i></div><span class="window-label">POSTNOVA STUDIO / PREVIEW</span></div><div class="preview-title">Make your next post shine.</div><div class="preview-sub">A quick look inside your creative workspace</div><span class="preview-chip">CAPTION IDEAS</span><span class="preview-chip">HASHTAGS</span><span class="preview-chip">POST PLANNING</span><div class="preview-output"><strong>Small moments. Big stories. ✨</strong>Share what makes your work special, connect with your community and invite people to discover something new.</div><div class="preview-foot"><span>✨ Your idea, your voice</span><span class="preview-button">Create with AI ↗</span></div></div></div></div></section>
+<div class="trust"><div class="wrap trust-row"><span>✦ <b>Free tools</b> to get started</span><span>◉ <b>13 language options</b></span><span>⌁ <b>Made for creators</b></span><span>✓ <b>Simple and editable</b></span></div></div>
+<section id="tools"><div class="wrap"><div class="section-head"><div class="kicker">YOUR CREATIVE TOOLKIT</div><h2>Everything starts with an idea.</h2><p>Explore practical tools that help you move from a blank page to a post you can make your own.</p></div><div class="tools-grid">
+<div class="tool-card"><div class="tool-icon">✍️</div><h3>Caption generator</h3><p>Get caption starters for shops, cafés, salons, tuition centres and more.</p><a href="studio.html">Create captions →</a></div>
+<div class="tool-card"><div class="tool-icon">#️⃣</div><h3>Hashtag ideas</h3><p>Build a relevant set of hashtags from your business type and topic.</p><a href="#studio">Find hashtags →</a></div>
+<div class="tool-card"><div class="tool-icon">💡</div><h3>Post idea generator</h3><p>Find easy ideas for product, behind-the-scenes and customer posts.</p><a href="#studio">Discover ideas →</a></div>
+<div class="tool-card"><div class="tool-icon">🗓️</div><h3>7-day post planner</h3><p>A simple weekly plan to help you stay consistent without overthinking.</p><a href="#calendar">Plan your week →</a></div>
 <div class="tool-card"><div class="tool-icon">🪄</div><h3>Business bio helper</h3><p>Create a short profile description that tells people what you offer.</p><a href="#studio">Write a bio →</a></div>
-<div class="tool-card"><div class="tool-icon">📚</div><h3>Marketing guides</h3><p>Beginner-friendly tips for clearer posts and stronger customer trust.</p><a href="#guides">Read guides →</a></div>
+<div class="tool-card"><div class="tool-icon">📚</div><h3>Marketing guides</h3><p>Beginner-friendly tips for clearer posts and stronger customer trust.</p><a href="#guides">Explore guides →</a></div>
 </div></div></section>
-<section class="workspace" id="studio"><div class="wrap"><div class="section-head"><div class="kicker">POSTNOVA STUDIO</div><h2>Create something worth sharing</h2><p>Choose a tool, add a few details and get editable ideas. Review every result before publishing.</p></div><div class="workspace-grid"><div class="panel"><h3>Tell us about your post</h3><p class="muted">No account or sign-up needed.</p><label for="tool">What do you want to create?</label><select id="tool"><option value="caption">Social media caption</option><option value="hashtags">Hashtag ideas</option><option value="ideas">Post ideas</option><option value="bio">Business profile bio</option></select><label for="business">Who are you creating content for?</label>
-<select id="business">
-  <option>Student</option>
-  <option>Content Creator</option>
-  <option>Travel</option>
-  <option>Food</option>
-  <option>Entertainment</option>
-  <option>Education</option>
-  <option>Personal Account</option>
-  <option>Bakery / Café</option>
-  <option>Clothing shop</option>
-  <option>Stationery shop</option>
-  <option>Salon</option>
-  <option>Tuition centre</option>
-  <option>Home food business</option>
-  <option>Other small business</option>
-</select>
- <label for="language">Language</label><select id="language"><option value="English">English</option><option value="தமிழ்">Tamil · தமிழ்</option><option value="हिन्दी">Hindi · हिन्दी</option><option value="తెలుగు">Telugu · తెలుగు</option><option value="ಕನ್ನಡ">Kannada · ಕನ್ನಡ</option><option value="മലയാളം">Malayalam · മലയാളം</option><option value="বাংলা">Bengali · বাংলা</option><option value="मराठी">Marathi · मराठी</option><option value="ગુજરાતી">Gujarati · ગુજરાતી</option><option value="ਪੰਜਾਬੀ">Punjabi · ਪੰਜਾਬੀ</option><option value="ଓଡ଼ିଆ">Odia · ଓଡ଼ିଆ</option><option value="অসমীয়া">Assamese · অসমীয়া</option><option value="اردو">Urdu · اردو</option></select><label for="tone">Style</label><select id="tone"><option>Friendly</option><option>Professional</option><option>Exciting</option></select><label for="topic">Product, offer or topic (optional)</label><input id="topic" placeholder="Example: new summer collection"><label for="place">Town or area (optional)</label><input id="place" placeholder="Example: Salem"><button class="btn generate" onclick="generate()">Generate ideas ✨</button><p class="notice">Powered by PostNova AI. Your topic and selected options are sent securely to our Cloudflare AI service to generate suggestions. Avoid entering private information.</p></div><div class="panel"><div class="result-top"><div><h3 style="margin:0">Your ideas</h3><p class="muted" style="margin:2px 0 0">Copy a result and personalise it.</p></div><button class="smallbtn" onclick="document.getElementById('results').innerHTML='<div class=&quot;empty&quot;>Your results will appear here.</div>'">Clear</button></div><div id="results"><div class="empty">✨ Your generated content will appear here.<br>Choose a tool and tap Generate ideas.</div></div></div></div></div></section>
-<section id="calendar"><div class="wrap"><div class="section-head"><div class="kicker">A SIMPLE ROUTINE</div><h2>Your 7-day post planner</h2><p>Use this sample schedule as a starting point. Change it to suit your business and audience.</p></div><div class="calendar-grid">
-<div class="day"><b>MONDAY</b><p>Introduce a product or service.</p></div><div class="day"><b>TUESDAY</b><p>Share a useful tip or quick answer.</p></div><div class="day"><b>WEDNESDAY</b><p>Show a behind-the-scenes moment.</p></div><div class="day"><b>THURSDAY</b><p>Answer a common customer question.</p></div><div class="day"><b>FRIDAY</b><p>Highlight a favourite item.</p></div><div class="day"><b>SATURDAY</b><p>Share a customer story with permission.</p></div><div class="day"><b>SUNDAY</b><p>Share next week's update or hours.</p></div>
-</div></div></section>
-<section id="guides" style="background:#eef4fa"><div class="wrap"><div class="section-head"><div class="kicker">LEARN AS YOU GO</div><h2>Simple marketing guides</h2><p>Useful basics for creating clear, honest and helpful social posts.</p></div><div class="guides">
+<section class="workspace" id="studio"><div class="wrap"><div class="section-head"><div class="kicker">MEET YOUR CONTENT ASSISTANT</div><h2>From thought to first draft.</h2><p>Choose what you need, add a topic and get editable suggestions. Your final voice stays yours.</p></div><div class="workspace-grid"><div class="panel"><h3>What are we creating?</h3><p class="muted">Add a few details to guide your suggestions.</p><label for="tool">Content type</label><select id="tool"><option value="caption">Social media caption</option><option value="hashtags">Hashtag ideas</option><option value="ideas">Post ideas</option><option value="bio">Business profile bio</option></select><label for="business">Who is it for?</label><select id="business"><option>Student</option><option>Content Creator</option><option>Travel</option><option>Food</option><option>Entertainment</option><option>Education</option><option>Personal Account</option><option>Bakery / Café</option><option>Clothing shop</option><option>Stationery shop</option><option>Salon</option><option>Tuition centre</option><option>Home food business</option><option>Other small business</option></select><label for="language">Language</label><select id="language"><option value="English">English</option><option value="தமிழ்">Tamil · தமிழ்</option><option value="हिन्दी">Hindi · हिन्दी</option><option value="తెలుగు">Telugu · తెలుగు</option><option value="ಕನ್ನಡ">Kannada · ಕನ್ನಡ</option><option value="മലയാളം">Malayalam · മലയാളം</option><option value="বাংলা">Bengali · বাংলা</option><option value="मराठी">Marathi · मराठी</option><option value="ગુજરાતી">Gujarati · ગુજરાતી</option><option value="ਪੰਜਾਬੀ">Punjabi · ਪੰਜਾਬੀ</option><option value="ଓଡ଼ିଆ">Odia · ଓଡ଼ିଆ</option><option value="অসমীয়া">Assamese · অসমীয়া</option><option value="اردو">Urdu · اردو</option></select><label for="tone">Writing style</label><select id="tone"><option>Friendly</option><option>Professional</option><option>Exciting</option></select><label for="topic">Topic, product or offer</label><input id="topic" placeholder="Example: new summer collection"><label for="place">Town or area (optional)</label><input id="place" placeholder="Example: Salem"><button class="btn btn-primary generate" onclick="generate()">Generate ideas ✨</button><p class="notice">Your topic and selected options are sent to the PostNova AI service to generate suggestions. Avoid entering private information.</p></div><div class="panel"><div class="result-top"><div><h3>Your creative drafts</h3><p class="muted">Choose a result, copy it and make it yours.</p></div><button class="smallbtn" onclick="document.getElementById('results').innerHTML='<div class=&quot;empty&quot;>Your results will appear here.</div>'">Clear</button></div><div id="results"><div class="empty">✨ Your ideas will appear here.<br>Choose a content type and add a topic to begin.</div></div></div></div></div></section>
+<section id="calendar"><div class="wrap"><div class="section-head"><div class="kicker">PLAN WITH PURPOSE</div><h2>A simple rhythm for your week.</h2><p>Use this sample schedule as a starting point. Change it to suit your business and audience.</p></div><div class="calendar-grid"><div class="day"><b>MONDAY</b><p>Introduce a product or service.</p></div><div class="day"><b>TUESDAY</b><p>Share a useful tip or quick answer.</p></div><div class="day"><b>WEDNESDAY</b><p>Show a behind-the-scenes moment.</p></div><div class="day"><b>THURSDAY</b><p>Answer a common customer question.</p></div><div class="day"><b>FRIDAY</b><p>Highlight a favourite item.</p></div><div class="day"><b>SATURDAY</b><p>Share a customer story with permission.</p></div><div class="day"><b>SUNDAY</b><p>Share next week's update or hours.</p></div></div></div></section>
+<section id="guides"><div class="wrap"><div class="section-head"><div class="kicker">THE NOVA KNOW-HOW</div><h2>Learn a little. Create a lot.</h2><p>Friendly, practical guides to help you write clearly and plan useful content.</p></div><div class="guides">
 <article class="guide"><span class="tag">START HERE · 3 MIN READ</span><h3>Write a clear caption</h3><p>A helpful caption usually answers three questions:</p><ul><li>What are you showing?</li><li>Why might it help the customer?</li><li>What should they do next?</li></ul><p>Keep the wording natural. Include only details you can confirm.</p></article>
 <article class="guide"><span class="tag">CONTENT IDEAS · 3 MIN READ</span><h3>Five post types to rotate</h3><ul><li>Product or service spotlight</li><li>Behind-the-scenes look</li><li>Frequently asked question</li><li>Helpful tip or mini tutorial</li><li>Customer feedback shared with permission</li></ul><p>Variety helps your page stay useful, not just promotional.</p></article>
 <article class="guide"><span class="tag">TRUST · 2 MIN READ</span><h3>Build customer confidence</h3><ul><li>Use real photos where possible.</li><li>Keep prices and offers accurate.</li><li>Reply politely to questions.</li><li>Ask permission before sharing customer details.</li></ul><p>Honest information is more valuable than exaggerated claims.</p></article>
-<article class="guide"><span class="tag">WRITING · 5 MIN READ</span><h3>Write clear social media captions</h3><p>Use a simple structure, make the first sentence specific and check important details before publishing.</p><a href="guide-write-social-captions.html">Read the writing guide</a></article>
-<article class="guide"><span class="tag">IDEAS · 6 MIN READ</span><h3>30 post ideas for small businesses</h3><p>Find practical topics for helpful information, products, people, community conversations and updates.</p><a href="guide-small-business-post-ideas.html">Explore 30 ideas</a></article>
-<article class="guide"><span class="tag">PLANNING · 6 MIN READ</span><h3>Plan a social media content calendar</h3><p>Build a realistic weekly schedule, choose useful content themes, check facts and learn from audience questions.</p><a href="guide-social-media-calendar.html">Read the practical guide</a></article>
-</div><div style="margin-top:24px;background:#fff;border:1px solid #e3eaf2;border-radius:14px;padding:18px"><h3>Detailed guides</h3><ul><li><a href="guide-bakery-captions.html">Captions for bakeries and cafés</a></li><li><a href="guide-salon-captions.html">Captions for salons</a></li><li><a href="guide-tuition-captions.html">Captions for tuition centres</a></li></ul></div></div></section>
-<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">ABOUT POSTNOVA</div><h2>A helpful starting point for small businesses</h2><p>PostNova is a simple collection of free, browser-based content templates and beginner marketing tips. It is designed to make planning social posts feel less difficult.</p></div><div class="faq">
-<details><summary>Is PostNova free?</summary><p>Yes. The tools on this version are free to use. No payment or account is needed.</p></details>
-<details><summary>Does PostNova use artificial intelligence?</summary><p>Yes. PostNova Studio connects to a Cloudflare Workers AI service to generate content suggestions. Some simple tools and planning features may still use browser-based templates.</p></details>
-<details><summary>Can I publish the generated content?</summary><p>You can edit and use the ideas, but check that every claim, price, location and offer is correct for your business.</p></details>
-
-<details><summary>Privacy note</summary><p>When you generate content in PostNova Studio, the topic and selected options are sent to our Cloudflare Workers AI service to produce a response. Do not enter passwords, payment details or private customer information. See our <a href="privacy.html">Privacy Policy</a>.</p></details>
-</div></div></section>
+<article class="guide"><span class="tag">WRITING · 5 MIN READ</span><h3>Write clear social media captions</h3><p>Use a simple structure, make the first sentence specific and check important details before publishing.</p><a href="guide-write-social-captions.html">Read the writing guide →</a></article>
+<article class="guide"><span class="tag">IDEAS · 6 MIN READ</span><h3>30 post ideas for small businesses</h3><p>Find practical topics for helpful information, products, people, community conversations and updates.</p><a href="guide-small-business-post-ideas.html">Explore 30 ideas →</a></article>
+<article class="guide"><span class="tag">PLANNING · 6 MIN READ</span><h3>Plan a social media content calendar</h3><p>Build a realistic weekly schedule, choose useful content themes, check facts and learn from audience questions.</p><a href="guide-social-media-calendar.html">Read the planning guide →</a></article>
+</div><div class="more-guides"><h3>More useful guides</h3><ul><li><a href="guide-bakery-captions.html">Captions for bakeries and cafés</a></li><li><a href="guide-salon-captions.html">Captions for salons</a></li><li><a href="guide-tuition-captions.html">Captions for tuition centres</a></li></ul></div></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">WHY POSTNOVA</div><h2>Creativity should feel easier to begin.</h2><p>PostNova is a simple collection of browser-based content tools and beginner marketing tips, designed to make planning social posts feel less difficult.</p></div><div class="faq"><details><summary>Is PostNova free?</summary><p>Yes. The tools on this version are free to use. No payment or account is needed.</p></details><details><summary>Does PostNova use artificial intelligence?</summary><p>PostNova Studio connects to a Cloudflare Workers AI service to generate content suggestions. Some planning features and templates may use browser-based content.</p></details><details><summary>Can I publish the generated content?</summary><p>You can edit and use the ideas, but check that every claim, price, location and offer is correct for your business.</p></details><details><summary>How does PostNova handle my information?</summary><p>When you generate content, the topic and selected options are sent to our AI service to produce a response. Do not enter passwords, payment details or private customer information. See our <a href="privacy.html">Privacy Policy</a>.</p></details></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footgrid"><div><a class="brand" style="color:#fff" href="#home">Post<span>Nova</span></a><p>Better social posts. Less guesswork. Free, simple ideas for small businesses.</p></div><div><h4>Explore</h4><a href="#tools">Free tools</a><a href="#studio">Caption studio</a><a href="#calendar">Post planner</a></div><div><h4>Learn</h4><a href="#guides">Marketing guides</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="editorial-policy.html">Editorial Policy</a><a href="contact.html">Contact</a></div></div><div class="copyright">© <span id="year"></span> PostNova. Content suggestions should be checked and personalised.</div></div></footer>
-
+<footer><div class="wrap"><div class="footgrid"><div><a class="brand" href="#home">Post<span>Nova</span></a><p>Your ideas, powered by AI. Simple tools and useful inspiration for your next post.</p></div><div><h4>Explore</h4><a href="#tools">AI tools</a><a href="studio.html">Content studio</a><a href="dashboard.html">Dashboard</a><a href="planner.html">Post planner</a></div><div><h4>Company & resources</h4><a href="#guides">Marketing guides</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="editorial-policy.html">Editorial Policy</a><a href="contact.html">Contact</a></div></div><div class="copyright">© <span id="year"></span> PostNova. Content suggestions should be checked and personalised.</div></div></footer>
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
-
-const AI_ENDPOINT = "https://postnova-ai.jeeveshjeevesh539.workers.dev";
-let generating = false;
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  }[c]));
+document.getElementById('year').textContent=new Date().getFullYear();
+const AI_ENDPOINT="https://postnova-ai.jeeveshjeevesh539.workers.dev";
+let generating=false;
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function makeCard(text,i){return `<div class="result"><div class="result-top"><b>AI option ${i+1}</b><button class="smallbtn" type="button" onclick="copyText(this)">Copy text</button></div><p>${escapeHtml(text)}</p></div>`;}
+async function generate(){
+ if(generating)return;
+ const button=document.querySelector('#studio .generate');
+ const type=document.getElementById('tool').value,category=document.getElementById('business').value,language=document.getElementById('language').value,tone=document.getElementById('tone').value,topic=document.getElementById('topic').value.trim(),place=document.getElementById('place').value.trim();
+ if(topic.length<2){document.getElementById('results').innerHTML='<div class="empty">Please enter a topic or product (at least 2 characters) to get started.</div>';document.getElementById('topic').focus();return;}
+ const fullTopic=place?topic+". Town or area supplied by the user: "+place:topic;
+ generating=true;button.disabled=true;button.textContent='Creating with PostNova AI…';
+ document.getElementById('results').innerHTML='<div class="empty">✨ PostNova AI is creating your ideas. This may take a few seconds…</div>';
+ try{
+  const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:type,language,audience:category,tone,topic:fullTopic})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'AI service could not complete the request. Please try again.');
+  if(!Array.isArray(data.items)||!data.items.length)throw new Error('No suggestions came back. Please try again.');
+  document.getElementById('results').innerHTML=data.items.map(makeCard).join('');
+ }catch(error){document.getElementById('results').innerHTML='<div class="empty">'+escapeHtml(error.message||'Something went wrong. Please try again.')+'</div>';}
+ finally{generating=false;button.disabled=false;button.textContent='Generate ideas ✨';}
 }
-function makeCard(text, i) {
-  return `<div class="result">
-    <div class="result-top">
-      <b>AI option ${i + 1}</b>
-      <button class="smallbtn" type="button" onclick="copyText(this)">Copy text</button>
-    </div>
-    <p>${escapeHtml(text)}</p>
-  </div>`;
-}
-async function generate() {
-  if (generating) return;
-  const button = document.querySelector('#studio .generate');
-  const type = document.getElementById('tool').value;
-  const category = document.getElementById('business').value;
-  const language = document.getElementById('language').value;
-  const tone = document.getElementById('tone').value;
-  const topic = document.getElementById('topic').value.trim();
-  const place = document.getElementById('place').value.trim();
-  if (topic.length < 2) {
-    document.getElementById('results').innerHTML = '<div class="empty">Please enter a topic or product (at least 2 characters) to get started.</div>';
-    document.getElementById('topic').focus();
-    return;
-  }
-  const fullTopic = place ? topic + ". Town or area supplied by the user: " + place : topic;
-  generating = true;
-  button.disabled = true;
-  button.textContent = 'Creating with PostNova AI…';
-  document.getElementById('results').innerHTML = '<div class="empty">✨ PostNova AI is creating your ideas. This may take a few seconds…</div>';
-  try {
-    const response = await fetch(AI_ENDPOINT, {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({kind:type, language, audience:category, tone, topic:fullTopic})
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || 'AI service could not complete the request. Please try again.');
-    if (!Array.isArray(data.items) || !data.items.length) throw new Error('No suggestions came back. Please try again.');
-    document.getElementById('results').innerHTML = data.items.map(makeCard).join('');
-  } catch (error) {
-    document.getElementById('results').innerHTML = '<div class="empty">' + escapeHtml(error.message || 'Something went wrong. Please try again.') + '</div>';
-  } finally {
-    generating = false;
-    button.disabled = false;
-    button.textContent = 'Generate ideas ✨';
-  }
-}
-function copyText(btn) {
-  const text = btn.parentElement.nextElementSibling.innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy text', 1400);
-  }).catch(() => { btn.textContent = 'Select and copy'; });
-}
+function copyText(btn){const text=btn.parentElement.nextElementSibling.innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy text',1400)}).catch(()=>{btn.textContent='Select and copy'});}
+(()=>{const key='postnova-theme',body=document.body,btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{}const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light</span>':'☾ <span>Dark</span>';btn.setAttribute('aria-pressed',String(theme==='dark'));};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()});})();
 </script>
- 
-<script>
-(()=>{const key='postnova-theme';const body=document.body;const btn=document.getElementById('themeToggle');if(!btn)return;let theme='light';try{theme=localStorage.getItem(key)||'light'}catch{};const paint=()=>{body.dataset.theme=theme;btn.innerHTML=theme==='dark'?'☀ <span>Light mode</span>':'☾ <span>Dark mode</span>';btn.setAttribute('aria-pressed',String(theme==='dark'));};paint();btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem(key,theme)}catch{}paint()});})();
-</script>
-</body></html>
+</body>
+</html>
