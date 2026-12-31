@@ -8,3 +8,11 @@ enabled = true
 
 [ai]
 binding = "AI"
+
+[[ratelimits]]
+name = "AI_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
