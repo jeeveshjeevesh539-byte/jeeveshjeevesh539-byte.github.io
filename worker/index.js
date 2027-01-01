@@ -116,6 +116,7 @@ async function trackPublicAccount(request, env) {
         { label: "Replies on latest 10 posts", value: totals.replies, note: "Sum of public replies" },
         { label: "Reposts on latest 10 posts", value: totals.reposts, note: "Sum of public reposts" }
       ],
+      topPosts,
       source: "X API v2",
       note: postsData.errors?.length ? "Profile data loaded; some recent-post metrics were unavailable." : "Recent-post interaction totals cover up to the 10 latest returned public posts. They are not an engagement rate."
     });
