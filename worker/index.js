@@ -51,7 +51,8 @@ export default {
       const audience = String(input.audience || "General audience").slice(0, 80);
       const tone = String(input.tone || "Friendly").slice(0, 40);
       const topic = String(input.topic || "").trim().slice(0, 300);
-      const cta = String(input.cta || "").trim().slice(0, 180);\n      const isInstagramNameRequest = kind === "ideas" && topic.startsWith("Create EXACTLY 15 distinct Instagram username ideas");
+      const cta = String(input.cta || "").trim().slice(0, 180);
+      const isInstagramNameRequest = kind === "ideas" && topic.startsWith("Create EXACTLY 15 distinct Instagram username ideas");
       if (!TYPES.has(kind)) return json({ error: "Choose a valid content tool." }, 400);
       if (topic.length < 2) return json({ error: "Please enter a topic or product with at least 2 characters." }, 400);
 
@@ -80,7 +81,7 @@ export default {
         "Use specific wording connected to the topic instead of generic motivational filler. Keep captions concise and readable.",
         kind === "hashtags" ? "Return only 12 to 18 relevant hashtags, separated by spaces. No caption or explanation." : "Return only the requested usable options, without numbering inside the text.",
         isInstagramNameRequest ? "For this Instagram username task, return exactly 15 separate items. Each item must contain one username, a short explanation and a short bio. Ensure underscore placements are mixed between the beginning, middle and end, and keep handles 5 to 12 characters where possible." : "",
-        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
+        "Return valid JSON only in this exact shape: { \"items\": [\"option 1\", \"option 2\"] }. No markdown fences or extra commentary."
       ].join("\n");
 
       const result = await env.AI.run(MODEL, {
