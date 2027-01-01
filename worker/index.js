@@ -108,6 +108,15 @@ async function trackPublicAccount(request, env) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    if (request.method === "GET" && new URL(request.url).pathname === "/performance") {
+      if (origin !== ALLOWED_ORIGIN) return json({ error: "Origin not allowed." }, 403);
+      try {
+        return await trackPublicAccount(request, env);
+      } catch (error) {
+        console.error("PostNova tracker error", error);
+        return json({ error: "The tracker service is temporarily unavailable. Please try again later." }, 502);
+      }
+    }
     if (request.method === "GET") {
       return new Response(JSON.stringify({ service: "PostNova AI", status: "online", provider: "Cloudflare Workers AI", message: "Worker is running. Use the PostNova Studio to generate content." }), {
         status: 200,
