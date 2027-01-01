@@ -8,12 +8,101 @@ function json(data, status = 200) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin",
       "Cache-Control": "no-store"
     }
   });
+}
+
+
+async function trackPublicAccount(request, env) {
+  const url = new URL(request.url);
+  const platform = String(url.searchParams.get("platform") || "").toLowerCase();
+  const username = String(url.searchParams.get("username") || "").trim().replace(/^@/, "").slice(0, 100);
+  if (!/^[a-z0-9._-]{1,100}$/i.test(username)) {
+    return json({ error: "Enter a valid public username or handle." }, 400);
+  }
+  if (env.AI_LIMITER) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const decision = await env.AI_LIMITER.limit({ key: "tracker:" + ip });
+    if (!decision.success) return json({ error: "Too many tracker searches. Please wait a minute and try again." }, 429);
+  }
+
+  if (platform === "youtube") {
+    if (!env.YOUTUBE_API_KEY) return json({ platform, username, status: "setup_required", error: "YouTube public lookup is supported, but the Worker needs a YOUTUBE_API_KEY secret first." }, 503);
+    const params = new URLSearchParams({
+      part: "snippet,statistics",
+      key: env.YOUTUBE_API_KEY
+    });
+    if (/^UC[a-zA-Z0-9_-]{20,}$/.test(username)) params.set("id", username);
+    else params.set("forHandle", username);
+    const response = await fetch("https://www.googleapis.com/youtube/v3/channels?" + params.toString());
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) return json({ platform, username, status: "upstream_error", error: data.error?.message || "YouTube could not complete this lookup." }, response.status === 404 ? 404 : 502);
+    const channel = data.items?.[0];
+    if (!channel) return json({ platform, username, status: "not_found", error: "No public YouTube channel was found for that handle." }, 404);
+    const stats = channel.statistics || {};
+    return json({
+      platform, status: "success", fetchedAt: new Date().toISOString(),
+      profile: { name: channel.snippet?.title || username, username: channel.snippet?.customUrl || username, url: "https://www.youtube.com/channel/" + channel.id, image: channel.snippet?.thumbnails?.medium?.url || "" },
+      metrics: [
+        { label: "Subscribers", value: stats.hiddenSubscriberCount ? null : (stats.subscriberCount ?? null), note: stats.hiddenSubscriberCount ? "Hidden by channel owner" : "Public channel count" },
+        { label: "Channel views", value: stats.viewCount ?? null, note: "Lifetime public total" },
+        { label: "Videos", value: stats.videoCount ?? null, note: "Public upload count" }
+      ],
+      source: "YouTube Data API v3",
+      note: "These are public channel totals, not private YouTube Studio analytics."
+    });
+  }
+
+  if (platform === "x") {
+    if (!env.X_BEARER_TOKEN) return json({ platform, username, status: "setup_required", error: "X public lookup needs an X API bearer token configured as the X_BEARER_TOKEN Worker secret. API access and usage may have charges." }, 503);
+    const headers = { Authorization: "Bearer " + env.X_BEARER_TOKEN };
+    const userUrl = "https://api.x.com/2/users/by/username/" + encodeURIComponent(username) + "?user.fields=public_metrics,description,profile_image_url,created_at";
+    const userResponse = await fetch(userUrl, { headers });
+    const userData = await userResponse.json().catch(() => ({}));
+    if (!userResponse.ok || !userData.data) return json({ platform, username, status: "upstream_error", error: userData.detail || userData.title || "X could not complete this lookup. Check API access and username." }, userResponse.status === 404 ? 404 : 502);
+    const user = userData.data;
+    const postsResponse = await fetch("https://api.x.com/2/users/" + user.id + "/tweets?max_results=10&tweet.fields=public_metrics,created_at", { headers });
+    const postsData = await postsResponse.json().catch(() => ({}));
+    const posts = Array.isArray(postsData.data) ? postsData.data : [];
+    const totals = posts.reduce((sum, post) => {
+      const m = post.public_metrics || {};
+      sum.likes += Number(m.like_count || 0);
+      sum.replies += Number(m.reply_count || 0);
+      sum.reposts += Number(m.retweet_count || 0);
+      sum.quotes += Number(m.quote_count || 0);
+      return sum;
+    }, { likes: 0, replies: 0, reposts: 0, quotes: 0 });
+    const pm = user.public_metrics || {};
+    return json({
+      platform, status: "success", fetchedAt: new Date().toISOString(),
+      profile: { name: user.name, username: user.username, url: "https://x.com/" + user.username, image: user.profile_image_url || "", description: user.description || "" },
+      metrics: [
+        { label: "Followers", value: pm.followers_count ?? null, note: "Public profile count" },
+        { label: "Following", value: pm.following_count ?? null, note: "Public profile count" },
+        { label: "Posts", value: pm.tweet_count ?? null, note: "Public profile count" },
+        { label: "Likes on latest 10 posts", value: totals.likes, note: "Sum of public likes on returned posts" },
+        { label: "Replies on latest 10 posts", value: totals.replies, note: "Sum of public replies" },
+        { label: "Reposts on latest 10 posts", value: totals.reposts, note: "Sum of public reposts" }
+      ],
+      source: "X API v2",
+      note: postsData.errors?.length ? "Profile data loaded; some recent-post metrics were unavailable." : "Recent-post interaction totals cover up to the 10 latest returned public posts. They are not an engagement rate."
+    });
+  }
+
+  const limitations = {
+    instagram: "Instagram's official API does not provide unrestricted lookup of arbitrary personal public profiles. Business Discovery is limited to eligible professional accounts and requires an authorized Instagram professional account plus approved Meta permissions.",
+    facebook: "Facebook's official API restricts public Page content access. Reading Pages you do not manage requires Meta approval for Page Public Content Access and the relevant permissions.",
+    tiktok: "TikTok's public Research API is restricted to approved eligible researchers and is not a general public-profile lookup API. The Display API returns data for users who authorize the app.",
+    linkedin: "LinkedIn does not offer a general public API for looking up arbitrary member profiles and their analytics. Most profile and analytics access is permission- or partner-restricted."
+  };
+  if (limitations[platform]) {
+    return json({ platform, username, status: "restricted", error: limitations[platform], source: "Official platform API access rules" }, 200);
+  }
+  return json({ error: "Choose Instagram, YouTube, Facebook, TikTok, X or LinkedIn." }, 400);
 }
 
 export default {
@@ -31,7 +120,7 @@ export default {
         status: 204,
         headers: {
           "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "86400",
           "Vary": "Origin"
