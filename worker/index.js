@@ -20,7 +20,9 @@ function json(data, status = 200) {
 async function trackPublicAccount(request, env) {
   const url = new URL(request.url);
   const platform = String(url.searchParams.get("platform") || "").toLowerCase();
-  const username = String(url.searchParams.get("username") || "").trim().replace(/^@/, "").slice(0, 100);
+  const rawUsername = String(url.searchParams.get("username") || "").trim().slice(0, 100);
+  // Keep the leading @ for YouTube handles; the Data API forHandle parameter requires it.
+  const username = platform === "youtube" ? rawUsername : rawUsername.replace(/^@/, "");
   if (!username || (platform !== "youtube" && !/^[a-z0-9._-]{1,100}$/i.test(username))) {
     return json({ error: platform === "youtube" ? "Enter a channel name, handle or channel ID." : "Enter a valid public username or handle." }, 400);
   }
