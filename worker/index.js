@@ -1,6 +1,6 @@
 const ALLOWED_ORIGIN = "https://jeeveshjeevesh539-byte.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const TYPES = new Set(["caption", "hashtags", "ideas", "bio", "hooks", "reel", "carousel", "youtube", "repurpose", "cta"]);
+const TYPES = new Set(["caption", "hashtags", "ideas", "bio", "hooks", "reel", "carousel", "youtube", "repurpose", "cta", "calendar", "brand", "design"]);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -72,7 +72,10 @@ export default {
         carousel: "one complete 7-slide carousel outline",
         youtube: "5 YouTube title options and a video description",
         repurpose: "content adapted for Instagram, LinkedIn, WhatsApp Status and short videos",
-        cta: "12 natural calls to action"
+        cta: "12 natural calls to action",
+        calendar: "30 distinct daily content calendar ideas",
+        brand: "5 distinct brand kit concepts",
+        design: "3 social post design concepts"
       };
       const prompt = [
         "You are PostNova, an expert social media writer for creators, students and small businesses in India.",
@@ -95,7 +98,7 @@ export default {
           { role: "user", content: prompt }
         ],
         temperature: 0.8,
-        max_completion_tokens: isInstagramNameRequest ? 1800 : (["reel", "carousel", "youtube", "repurpose"].includes(kind) ? 1500 : 900),
+        max_completion_tokens: isInstagramNameRequest ? 1800 : (kind === "calendar" ? 3000 : (["reel", "carousel", "youtube", "repurpose", "brand", "design"].includes(kind) ? 1800 : 900)),
         chat_template_kwargs: { enable_thinking: false }
       });
       const payload = result?.result ?? result;
@@ -119,7 +122,7 @@ export default {
       } catch {
         return json({ error: "The AI response could not be read. Please try again." }, 502);
       }
-      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, isInstagramNameRequest ? 15 : (kind === "cta" ? 12 : ["reel", "repurpose", "youtube"].includes(kind) ? 5 : 8)) : [];
+      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, isInstagramNameRequest ? 15 : (kind === "calendar" ? 30 : (kind === "cta" ? 12 : ["reel", "repurpose", "youtube", "brand", "design"].includes(kind) ? 5 : 8))) : [];
       if (!items.length) return json({ error: "No content was generated. Please try another topic." }, 502);
       return json({ items });
     } catch (error) {
