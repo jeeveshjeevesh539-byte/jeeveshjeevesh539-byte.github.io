@@ -67,7 +67,7 @@ export default {
         hashtags: "a focused set of 12 to 18 relevant hashtags",
         ideas: "5 specific, practical social media post ideas",
         bio: "3 concise profile bio options",
-        hooks: "5 engaging opening hooks for posts or short videos"
+        hooks: "5 engaging opening hooks for posts or short videos",\n        reel: "3 short-form video scripts with hooks and scene directions",\n        carousel: "one complete 7-slide carousel outline",\n        youtube: "5 YouTube title options and a video description",\n        repurpose: "content adapted for Instagram, LinkedIn, WhatsApp Status and short videos",\n        cta: "12 natural calls to action"
       };
       const prompt = [
         "You are PostNova, an expert social media writer for creators, students and small businesses in India.",
