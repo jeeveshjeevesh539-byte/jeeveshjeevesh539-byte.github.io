@@ -1,6 +1,6 @@
 const ALLOWED_ORIGIN = "https://jeeveshjeevesh539-byte.github.io";
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const TYPES = new Set(["caption", "hashtags", "ideas", "bio", "hooks"]);
+const TYPES = new Set(["caption", "hashtags", "ideas", "bio", "hooks", "reel", "carousel", "youtube", "repurpose", "cta"]);
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -51,7 +51,7 @@ export default {
       const audience = String(input.audience || "General audience").slice(0, 80);
       const tone = String(input.tone || "Friendly").slice(0, 40);
       const topic = String(input.topic || "").trim().slice(0, 300);
-      const cta = String(input.cta || "").trim().slice(0, 180);
+      const cta = String(input.cta || "").trim().slice(0, 180);\n      const isInstagramNameRequest = kind === "ideas" && topic.startsWith("Create EXACTLY 15 distinct Instagram username ideas");
       if (!TYPES.has(kind)) return json({ error: "Choose a valid content tool." }, 400);
       if (topic.length < 2) return json({ error: "Please enter a topic or product with at least 2 characters." }, 400);
 
@@ -79,7 +79,8 @@ export default {
         "Do not invent prices, discounts, product features, locations, awards, guarantees, contact details, statistics or factual claims. If a detail was not supplied, leave it out.",
         "Use specific wording connected to the topic instead of generic motivational filler. Keep captions concise and readable.",
         kind === "hashtags" ? "Return only 12 to 18 relevant hashtags, separated by spaces. No caption or explanation." : "Return only the requested usable options, without numbering inside the text.",
-        isInstagramNameRequest ? "For this Instagram username task, return exactly 15 separate items. Each item must contain one username, a short explanation and a short bio. Ensure underscore placements are mixed between the beginning, middle and end, and keep handles 5 to 12 characters where possible." : "",\n        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
+        isInstagramNameRequest ? "For this Instagram username task, return exactly 15 separate items. Each item must contain one username, a short explanation and a short bio. Ensure underscore placements are mixed between the beginning, middle and end, and keep handles 5 to 12 characters where possible." : "",
+        "Return valid JSON only in this exact shape: { \\"items\\": [\\"option 1\\", \\"option 2\\"] }. No markdown fences or extra commentary."
       ].join("\n");
 
       const result = await env.AI.run(MODEL, {
@@ -88,7 +89,7 @@ export default {
           { role: "user", content: prompt }
         ],
         temperature: 0.8,
-        max_completion_tokens: isInstagramNameRequest ? 1800 : 900,
+        max_completion_tokens: isInstagramNameRequest ? 1800 : (["reel", "carousel", "youtube", "repurpose"].includes(kind) ? 1500 : 900),
         chat_template_kwargs: { enable_thinking: false }
       });
       const payload = result?.result ?? result;
@@ -112,7 +113,7 @@ export default {
       } catch {
         return json({ error: "The AI response could not be read. Please try again." }, 502);
       }
-      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, isInstagramNameRequest ? 15 : 8) : [];
+      const items = Array.isArray(parsed.items) ? parsed.items.map(x => String(x).trim()).filter(Boolean).slice(0, isInstagramNameRequest ? 15 : (kind === "cta" ? 12 : ["reel", "repurpose", "youtube"].includes(kind) ? 5 : 8)) : [];
       if (!items.length) return json({ error: "No content was generated. Please try another topic." }, 502);
       return json({ items });
     } catch (error) {
