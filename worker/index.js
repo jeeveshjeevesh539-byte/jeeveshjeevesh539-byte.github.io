@@ -33,7 +33,7 @@ async function trackPublicAccount(request, env) {
   if (platform === "youtube") {
     if (!env.YOUTUBE_API_KEY) return json({ platform, username, status: "setup_required", error: "YouTube public lookup is supported, but the Worker needs a YOUTUBE_API_KEY secret first." }, 503);
     const params = new URLSearchParams({
-      part: "snippet,statistics",
+      part: "snippet,statistics,contentDetails",
       key: env.YOUTUBE_API_KEY
     });
     if (/^UC[a-zA-Z0-9_-]{20,}$/.test(username)) params.set("id", username);
@@ -44,6 +44,29 @@ async function trackPublicAccount(request, env) {
     const channel = data.items?.[0];
     if (!channel) return json({ platform, username, status: "not_found", error: "No public YouTube channel was found for that handle." }, 404);
     const stats = channel.statistics || {};
+    let topPosts = [];
+    const uploadsId = channel.contentDetails?.relatedPlaylists?.uploads;
+    if (uploadsId) {
+      const listUrl = new URL("https://www.googleapis.com/youtube/v3/playlistItems");
+      listUrl.search = new URLSearchParams({ part: "contentDetails", playlistId: uploadsId, maxResults: "10", key: env.YOUTUBE_API_KEY }).toString();
+      const listResponse = await fetch(listUrl);
+      const listData = await listResponse.json().catch(() => ({}));
+      const videoIds = (listData.items || []).map(item => item.contentDetails?.videoId).filter(Boolean);
+      if (videoIds.length) {
+        const videoUrl = new URL("https://www.googleapis.com/youtube/v3/videos");
+        videoUrl.search = new URLSearchParams({ part: "snippet,statistics", id: videoIds.join(","), key: env.YOUTUBE_API_KEY }).toString();
+        const videoResponse = await fetch(videoUrl);
+        const videoData = await videoResponse.json().catch(() => ({}));
+        topPosts = (videoData.items || []).map(video => ({
+          title: video.snippet?.title || "Untitled video",
+          url: "https://www.youtube.com/watch?v=" + video.id,
+          views: Number(video.statistics?.viewCount || 0),
+          likes: Number(video.statistics?.likeCount || 0),
+          comments: Number(video.statistics?.commentCount || 0),
+          publishedAt: video.snippet?.publishedAt || ""
+        })).sort((a, b) => b.views - a.views).slice(0, 5);
+      }
+    }
     return json({
       platform, status: "success", fetchedAt: new Date().toISOString(),
       profile: { name: channel.snippet?.title || username, username: channel.snippet?.customUrl || username, url: "https://www.youtube.com/channel/" + channel.id, image: channel.snippet?.thumbnails?.medium?.url || "" },
@@ -52,8 +75,9 @@ async function trackPublicAccount(request, env) {
         { label: "Channel views", value: stats.viewCount ?? null, note: "Lifetime public total" },
         { label: "Videos", value: stats.videoCount ?? null, note: "Public upload count" }
       ],
+      topPosts,
       source: "YouTube Data API v3",
-      note: "These are public channel totals, not private YouTube Studio analytics."
+      note: "Channel totals and the five most-viewed videos among the latest 10 uploads are public data, not private YouTube Studio analytics."
     });
   }
 
@@ -77,6 +101,10 @@ async function trackPublicAccount(request, env) {
       return sum;
     }, { likes: 0, replies: 0, reposts: 0, quotes: 0 });
     const pm = user.public_metrics || {};
+    const topPosts = posts.map(post => {
+      const m = post.public_metrics || {};
+      return { title: post.text || "Public post", url: "https://x.com/" + user.username + "/status/" + post.id, likes: Number(m.like_count || 0), replies: Number(m.reply_count || 0), reposts: Number(m.retweet_count || 0), publishedAt: post.created_at || "" };
+    }).sort((a, b) => (b.likes + b.replies + b.reposts) - (a.likes + a.replies + a.reposts)).slice(0, 5);
     return json({
       platform, status: "success", fetchedAt: new Date().toISOString(),
       profile: { name: user.name, username: user.username, url: "https://x.com/" + user.username, image: user.profile_image_url || "", description: user.description || "" },
