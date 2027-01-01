@@ -20,7 +20,7 @@
 <section class="panel" aria-label="Account lookup">
 <div class="form-grid">
 <div><label for="platform">Social media platform</label><select id="platform"><option value="instagram">Instagram</option><option value="youtube">YouTube</option><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="x">X</option><option value="linkedin">LinkedIn</option></select></div>
-<div><label for="username">Public username or handle</label><input id="username" maxlength="100" placeholder="Example: @channelname" autocomplete="off"></div>
+<div><label for="username" id="usernameLabel">Public username or channel name</label><input id="username" maxlength="100" placeholder="YouTube channel name or @handle" autocomplete="off"></div>
 </div>
 <button id="lookup" type="button">Check public performance</button>
 <p class="hint">Only public data returned by the platform's permitted API is shown. Private analytics, hidden counts and unavailable data are never estimated.</p>
@@ -62,6 +62,6 @@ async function lookup(){
  }catch(error){showMessage(error.message||"Could not connect to PostNova. Try again later.");}
  finally{button.disabled=false;button.textContent="Check public performance";}
 }
-button.addEventListener("click",lookup);username.addEventListener("keydown",e=>{if(e.key==="Enter")lookup();});
+platform.addEventListener("change",()=>{document.getElementById("usernameLabel").textContent=platform.value==="youtube"?"YouTube channel name, @handle or channel ID":"Public username or handle";username.placeholder=platform.value==="youtube"?"Example: MrBeast or @MrBeast":"Example: publicusername";});\nbutton.addEventListener("click",lookup);username.addEventListener("keydown",e=>{if(e.key==="Enter")lookup();});
 </script>
 </body></html>
