@@ -21,8 +21,8 @@ async function trackPublicAccount(request, env) {
   const url = new URL(request.url);
   const platform = String(url.searchParams.get("platform") || "").toLowerCase();
   const username = String(url.searchParams.get("username") || "").trim().replace(/^@/, "").slice(0, 100);
-  if (!/^[a-z0-9._-]{1,100}$/i.test(username)) {
-    return json({ error: "Enter a valid public username or handle." }, 400);
+  if (!username || (platform !== "youtube" && !/^[a-z0-9._-]{1,100}$/i.test(username))) {
+    return json({ error: platform === "youtube" ? "Enter a channel name, handle or channel ID." : "Enter a valid public username or handle." }, 400);
   }
   if (env.AI_LIMITER) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -36,13 +36,35 @@ async function trackPublicAccount(request, env) {
       part: "snippet,statistics,contentDetails",
       key: env.YOUTUBE_API_KEY
     });
-    if (/^UC[a-zA-Z0-9_-]{20,}$/.test(username)) params.set("id", username);
-    else params.set("forHandle", username);
-    const response = await fetch("https://www.googleapis.com/youtube/v3/channels?" + params.toString());
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) return json({ platform, username, status: "upstream_error", error: data.error?.message || "YouTube could not complete this lookup." }, response.status === 404 ? 404 : 502);
+    let data = {};
+    if (/^UC[a-zA-Z0-9_-]{20,}$/.test(username)) {
+      params.set("id", username);
+      const response = await fetch("https://www.googleapis.com/youtube/v3/channels?" + params.toString());
+      data = await response.json().catch(() => ({}));
+      if (!response.ok) return json({ platform, username, status: "upstream_error", error: data.error?.message || "YouTube could not complete this lookup." }, 502);
+    } else if (/^@[a-zA-Z0-9._-]+$/.test(username)) {
+      params.set("forHandle", username);
+      const response = await fetch("https://www.googleapis.com/youtube/v3/channels?" + params.toString());
+      data = await response.json().catch(() => ({}));
+      if (!response.ok) return json({ platform, username, status: "upstream_error", error: data.error?.message || "YouTube could not complete this lookup." }, 502);
+    } else {
+      // Search by display name, then fetch the selected channel's full public statistics.
+      const searchUrl = new URL("https://www.googleapis.com/youtube/v3/search");
+      searchUrl.search = new URLSearchParams({ part: "snippet", type: "channel", q: username, maxResults: "10", key: env.YOUTUBE_API_KEY }).toString();
+      const searchResponse = await fetch(searchUrl);
+      const searchData = await searchResponse.json().catch(() => ({}));
+      if (!searchResponse.ok) return json({ platform, username, status: "upstream_error", error: searchData.error?.message || "YouTube channel-name search failed." }, 502);
+      const matches = (searchData.items || []).filter(item => item.id?.channelId);
+      if (!matches.length) return json({ platform, username, status: "not_found", error: "No YouTube channel matched that name. Try its exact channel name or @handle." }, 404);
+      const exact = matches.find(item => String(item.snippet?.title || "").trim().toLowerCase() === username.toLowerCase());
+      const selected = exact || matches[0];
+      params.set("id", selected.id.channelId);
+      const channelResponse = await fetch("https://www.googleapis.com/youtube/v3/channels?" + params.toString());
+      data = await channelResponse.json().catch(() => ({}));
+      if (!channelResponse.ok) return json({ platform, username, status: "upstream_error", error: data.error?.message || "YouTube channel details could not be loaded." }, 502);
+    }
     const channel = data.items?.[0];
-    if (!channel) return json({ platform, username, status: "not_found", error: "No public YouTube channel was found for that handle." }, 404);
+    if (!channel) return json({ platform, username, status: "not_found", error: "No public YouTube channel was found. Try its exact channel name or @handle." }, 404);
     const stats = channel.statistics || {};
     let topPosts = [];
     const uploadsId = channel.contentDetails?.relatedPlaylists?.uploads;
